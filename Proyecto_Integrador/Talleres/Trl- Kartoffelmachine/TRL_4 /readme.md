@@ -1,6 +1,6 @@
 # TRL 4 — KARTOFFELMACHINE
 
-## Integración de subsistemas y validación experimental del prototipo de clasificación de papas Chaucha en entorno de laboratorio
+## Integración de subsistemas y validación en laboratorio del prototipo de clasificación de papas Chaucha
 
 **Universidad:** Universidad Peruana Cayetano Heredia (UPCH)  
 **Facultad:** Ciencias e Ingeniería  
@@ -14,686 +14,561 @@
 
 ## 1. Introducción
 
-Durante las etapas anteriores del proyecto Kartoffelmachine se investigaron los fundamentos científicos de la clasificación visual de papas, se formuló una arquitectura tecnológica y se desarrollaron pruebas iniciales de sus principales subsistemas. Estos avances permitieron establecer una propuesta mecatrónica que integra alimentación individual, inspección mediante visión artificial y separación automática de papas según sus características externas.
+En el TRL 1 se identificaron los principios científicos relacionados con la inspección visual de papas; en el TRL 2 se formuló el concepto tecnológico mediante la lista de exigencias, la caja negra, el esquema de funciones y la matriz morfológica; y en el TRL 3 se desarrolló una prueba de concepto que comprendió el modelado tridimensional del sistema, la simulación estructural de un soporte, el diseño electrónico y las primeras pruebas del clasificador de imágenes.
 
-En el TRL 1 se identificaron los principios científicos relacionados con la inspección visual, el procesamiento de imágenes y el aprendizaje automático. Posteriormente, en el TRL 2 se formuló el concepto tecnológico mediante una lista de exigencias, una caja negra, un esquema de funciones y una matriz morfológica. En el TRL 3 se avanzó hacia la prueba de concepto mediante el modelado tridimensional, la simulación estructural, el diseño electrónico y las primeras pruebas del clasificador de imágenes.
+A partir de estos avances, el proyecto Kartoffelmachine continúa hacia el TRL 4, etapa orientada a la integración y validación de componentes y subsistemas en un entorno controlado de laboratorio. A diferencia de la etapa anterior, en la que se comprobaron funciones mediante modelos, simulaciones y pruebas computacionales preliminares, esta etapa busca verificar el comportamiento de los componentes físicos y su interacción.
 
-A partir de estos resultados, el TRL 4 se orienta a comprobar el comportamiento de los componentes y subsistemas cuando se integran físicamente en un entorno controlado de laboratorio. Esta etapa requiere verificar que los mecanismos de alimentación, inspección y descarga puedan operar junto con los elementos electrónicos y computacionales, siguiendo una secuencia de funcionamiento definida.
+El sistema propuesto está destinado a la inspección y clasificación de papas Chaucha (*Solanum phureja*), considerando características visibles de su superficie. Para ello, integra mecanismos de alimentación, rodillos de inspección, captura de imágenes, procesamiento mediante inteligencia artificial y un mecanismo de descarga que dirige el tubérculo hacia una de dos salidas.
 
-La integración representa un paso importante porque el funcionamiento individual de los componentes no garantiza que el sistema completo pueda operar correctamente. Por ejemplo, una clasificación correcta mediante inteligencia artificial debe estar acompañada de una comunicación adecuada con los actuadores, de modo que la papa sea descargada hacia la salida correspondiente.
+De acuerdo con la escala de madurez tecnológica de la NASA [1], el TRL 4 corresponde a la validación de componentes y sistemas integrados en un entorno de laboratorio. Por esta razón, el presente documento desarrolla la arquitectura del prototipo, las actividades de integración, los procedimientos experimentales y los indicadores que permitirán evaluar su funcionamiento.
 
-De acuerdo con los niveles de madurez tecnológica de la NASA [1], el TRL 4 comprende la validación de componentes y sistemas integrados en laboratorio. En consecuencia, este documento establece los procedimientos experimentales, las condiciones de evaluación y los indicadores necesarios para determinar el funcionamiento de Kartoffelmachine. Los resultados cuantitativos deberán completarse con las mediciones obtenidas durante los ensayos físicos.
+Los resultados experimentales deberán incorporarse una vez ejecutadas las pruebas. Por tanto, los procedimientos y criterios presentados en este informe constituyen una propuesta de validación y no deben interpretarse como resultados ya obtenidos.
 
 ## 2. Objetivos
 
 ### 2.1. Objetivo general
 
-Integrar y evaluar experimentalmente los principales subsistemas mecánicos, electrónicos y computacionales de Kartoffelmachine en un entorno de laboratorio, verificando su funcionamiento individual y coordinado como base para el desarrollo de un prototipo funcional de clasificación visual de papas Chaucha.
+Integrar y evaluar los subsistemas mecánicos, electrónicos y computacionales de Kartoffelmachine en un entorno de laboratorio, verificando su funcionamiento individual y coordinado como base para un prototipo de clasificación visual de papas Chaucha.
 
 ### 2.2. Objetivos específicos
 
-1. Ensamblar los componentes mecánicos fabricados mediante impresión 3D y comprobar sus ajustes, uniones y condiciones de movimiento.
-2. Verificar el funcionamiento de los mecanismos de alimentación, rotación de rodillos y basculación del conjunto de inspección.
-3. Comprobar las conexiones eléctricas y la comunicación entre la Raspberry Pi 4B, los controladores y los actuadores.
-4. Implementar la ejecución local del clasificador de imágenes en la Raspberry Pi mediante el formato NCNN.
-5. Evaluar la detección de presencia, la captura de imágenes y las condiciones de iluminación durante la inspección.
-6. Integrar los subsistemas para ejecutar una secuencia experimental de alimentación, inspección, clasificación y descarga.
-7. Registrar los resultados de las pruebas e identificar las fallas y modificaciones necesarias para mejorar el prototipo.
+1. Ensamblar los componentes mecánicos fabricados mediante impresión 3D y comprobar sus ajustes, uniones y movimientos.
+2. Verificar el funcionamiento del sistema de alimentación, la rotación de los rodillos y el mecanismo de basculación.
+3. Comprobar las conexiones eléctricas y la comunicación entre la Raspberry Pi 4B, los módulos de control y los actuadores.
+4. Implementar y ejecutar el modelo YOLOv8n-cls en formato NCNN directamente en la Raspberry Pi.
+5. Evaluar el funcionamiento del sensor de presencia, la cámara y el sistema de iluminación.
+6. Integrar la secuencia de alimentación, inspección, clasificación y descarga.
+7. Registrar los resultados, errores y modificaciones identificados durante las pruebas de laboratorio.
 
 ## 3. Alcance y metodología
 
-El TRL 4 comprende la integración experimental de los subsistemas que conforman Kartoffelmachine, tomando como referencia el diseño mecánico de la Revisión D y la arquitectura electrónica y computacional establecida en el TRL 3.
+El TRL 4 comprende la integración progresiva de los subsistemas desarrollados durante las etapas anteriores. Se toma como base el diseño mecánico de la Revisión D [2] y la arquitectura electrónica y computacional documentada en el TRL 3 [3].
 
-La evaluación se organiza en cinco áreas:
+Las pruebas se plantean en un entorno controlado de laboratorio, utilizando papas de muestra y condiciones de operación supervisadas. La evaluación se divide en dos tipos:
 
-- Integración y comprobación mecánica.
-- Integración electrónica y alimentación eléctrica.
-- Implementación del sistema de visión artificial.
-- Comunicación y coordinación de actuadores.
-- Pruebas funcionales del sistema integrado.
+- **Pruebas individuales:** permiten comprobar el funcionamiento de cada componente, como el giro de los motores, el movimiento de los servomotores o la detección del sensor.
+- **Pruebas integradas:** permiten comprobar la coordinación entre los componentes, desde la alimentación de una papa hasta su clasificación y descarga.
 
-Los ensayos deben realizarse en un entorno de laboratorio, con condiciones controladas y supervisión del equipo. Se utilizarán papas de muestra para comprobar el comportamiento del mecanismo y la correspondencia entre la decisión del clasificador y la descarga.
+La integración se realizará de manera incremental para identificar posibles fallas y determinar el subsistema al que corresponden.
 
-Es importante diferenciar entre las pruebas individuales de los componentes y las pruebas del sistema integrado. Un motor que gira correctamente de manera independiente no demuestra necesariamente que pueda accionar los rodillos cuando estos se encuentran instalados y sometidos a carga.
-
-Asimismo, los resultados de clasificación obtenidos anteriormente en Google Colab se consideran antecedentes del TRL 3. Para esta etapa se busca comprobar la ejecución del modelo en la plataforma computacional prevista para el prototipo.
-
-**Nota sobre el alcance experimental:** las pruebas descritas en este documento constituyen el procedimiento de validación. Los valores medidos, porcentajes de funcionamiento y resultados de integración deben incorporarse después de realizar los ensayos; no se consideran resultados demostrados por el simple hecho de establecer el procedimiento.
-
-## 4. Integración del sistema mecánico
-
-### 4.1. Ensamblaje de la estructura
-
-La estructura mecánica de Kartoffelmachine se basa en el modelo tridimensional desarrollado en FreeCAD durante el TRL 3. Para esta etapa se contempla el ensamblaje de los componentes fabricados mediante impresión 3D utilizando filamento PLA.
-
-El conjunto comprende:
-
-- Estructura y elementos de soporte.
-- Tolva tubular de alimentación.
-- Compuertas de dosificación.
-- Dos rodillos paralelos de inspección.
-- Ejes y elementos de transmisión.
-- Engranajes y acoplamientos.
-- Soportes de rodamientos.
-- Mecanismo de basculación.
-- Elementos de sujeción para los motores.
-
-El ensamblaje permitirá comprobar las dimensiones reales de las piezas, la compatibilidad entre uniones y la estabilidad de los elementos de soporte.
-
-**Figura 1.** Vista general del ensamblaje mecánico de Kartoffelmachine.  
-*[Insertar fotografía del prototipo físico ensamblado.]*
-
-**Figura 2.** Detalle de los rodillos, engranajes y soportes de transmisión.  
-*[Insertar fotografía del mecanismo de inspección.]*
-
-### 4.2. Evaluación del mecanismo de alimentación
-
-El sistema de alimentación está compuesto por una tolva tubular inclinada y dos compuertas consecutivas accionadas mediante servomotores.
-
-La primera compuerta permite el ingreso de una papa hacia una zona intermedia, mientras que la segunda controla su liberación hacia los rodillos de inspección.
-
-Durante las pruebas se deberá comprobar:
-
-1. La apertura y cierre independiente de ambas compuertas.
-2. La ausencia de interferencias entre los servomotores y la estructura.
-3. El desplazamiento de una papa a través de la tolva.
-4. La capacidad de liberar una sola papa por ciclo.
-5. La ausencia de atascos durante la alimentación.
-
-**Figura 3.** Ensamblaje de la tolva tubular y las compuertas de dosificación.  
-*[Insertar fotografía del mecanismo físico.]*
-
-Para registrar el comportamiento del mecanismo se utilizará la siguiente tabla:
-
-| Parámetro | Resultado experimental |
-|---|---|
-| Número de compuertas | 2 |
-| Número de servomotores | 2 |
-| Apertura de la primera compuerta | Por registrar |
-| Apertura de la segunda compuerta | Por registrar |
-| Papas liberadas por ciclo | Por registrar |
-| Presencia de atascos | Por registrar |
-| Funcionamiento del mecanismo | Por evaluar |
-
-### 4.3. Evaluación del mecanismo de rodillos
-
-La estación de inspección utiliza dos rodillos paralelos que permiten sostener y hacer girar la papa durante la adquisición de imágenes.
-
-El movimiento se transmite mediante un motorreductor DC y un sistema de engranajes. La finalidad es exponer diferentes partes de la superficie del tubérculo sin desplazarlo fuera de la zona de captura.
-
-Las pruebas deberán considerar:
-
-- Giro individual de los rodillos.
-- Transmisión del movimiento mediante los engranajes.
-- Estabilidad de los ejes y rodamientos.
-- Continuidad de la rotación.
-- Deslizamiento de la papa sobre los rodillos.
-- Capacidad de mantener el tubérculo dentro de la zona de inspección.
-
-**Figura 4.** Estación de inspección mediante dos rodillos paralelos.  
-*[Insertar fotografía del conjunto ensamblado.]*
-
-Los parámetros experimentales se registrarán de la siguiente manera:
-
-| Parámetro | Resultado |
-|---|---|
-| Motor de accionamiento | Motor DC 1 |
-| Número de rodillos | 2 |
-| Velocidad de giro | Por medir |
-| Estabilidad de rotación | Por evaluar |
-| Deslizamiento del tubérculo | Por evaluar |
-| Interferencias mecánicas | Por evaluar |
-
-### 4.4. Evaluación del mecanismo de basculación
-
-El mecanismo de descarga utiliza un segundo motorreductor DC para inclinar el conjunto de inspección hacia una de las dos salidas.
-
-Esta disposición permite que los rodillos participen tanto en la inspección como en la separación de las papas.
-
-Las pruebas deberán comprobar:
-
-1. El movimiento de inclinación hacia ambos lados.
-2. La estabilidad del conjunto durante el desplazamiento.
-3. La descarga completa del tubérculo.
-4. El retorno del mecanismo a su posición inicial.
-5. La ausencia de interferencias entre los soportes, acoplamientos y estructura.
-
-**Figura 5.** Mecanismo de basculación del conjunto de inspección.  
-*[Insertar fotografía del sistema físico.]*
-
-| Parámetro | Resultado |
-|---|---|
-| Motor utilizado | Motor DC 2 |
-| Movimiento hacia la primera salida | Por evaluar |
-| Movimiento hacia la segunda salida | Por evaluar |
-| Retorno a posición inicial | Por evaluar |
-| Descarga completa de la papa | Por evaluar |
-| Estabilidad mecánica | Por evaluar |
-
-## 5. Integración electrónica y sistema de control
-
-### 5.1. Arquitectura electrónica
-
-El sistema electrónico de Kartoffelmachine utiliza una Raspberry Pi 4 Model B de 4 GB como unidad principal de procesamiento y coordinación.
-
-La arquitectura contempla dos módulos de control externos: el L298N para los motores DC y el PCA9685 para los servomotores.
-
-Los componentes principales son:
-
-| Componente | Función dentro del sistema |
-|---|---|
-| Raspberry Pi 4B (4 GB) | Procesamiento de imágenes y coordinación del funcionamiento. |
-| Driver L298N | Control de los motores DC. |
-| Controlador PCA9685 | Generación de señales para los servomotores. |
-| Sensor TCRT5000 | Detección de presencia de la papa. |
-| Cámara | Captura de imágenes del tubérculo. |
-| Iluminación LED | Estabilización de las condiciones de captura. |
-| Motor DC 1 | Accionamiento de los rodillos. |
-| Motor DC 2 | Accionamiento del mecanismo de basculación. |
-| Servomotor 1 | Control de la primera compuerta. |
-| Servomotor 2 | Control de la segunda compuerta. |
-| Botones START y STOP | Control de inicio y detención. |
-
-**Figura 6.** Arquitectura electrónica integrada de Kartoffelmachine.  
-*[Insertar esquema actualizado de conexiones eléctricas.]*
-
-### 5.2. Verificación de las conexiones eléctricas
-
-Antes de ejecutar las pruebas de movimiento se deberá verificar la continuidad de las conexiones, la polaridad de alimentación y la compatibilidad de las señales eléctricas.
-
-La Raspberry Pi trabaja con señales GPIO de 3,3 V, por lo que sus entradas y salidas deben protegerse frente a tensiones superiores a las admitidas.
-
-Se deberá comprobar especialmente:
-
-- La alimentación de la Raspberry Pi.
-- La alimentación de los motores DC.
-- La alimentación independiente o regulada de los servomotores, según sus especificaciones.
-- Las conexiones de control del L298N.
-- La comunicación I2C con el PCA9685.
-- Las conexiones de tierra común cuando corresponda.
-- La ausencia de cortocircuitos y conexiones incorrectas.
-
-La línea de 12 V destinada a los motores no debe conectarse directamente a la Raspberry Pi.
-
-| Verificación | Resultado |
-|---|---|
-| Continuidad eléctrica | Por registrar |
-| Polaridad de alimentación | Por verificar |
-| Tensión de alimentación de Raspberry Pi | Por medir |
-| Tensión de alimentación de motores | Por medir |
-| Tensión de alimentación de servos | Por medir |
-| Comunicación Raspberry Pi–PCA9685 | Por verificar |
-| Control Raspberry Pi–L298N | Por verificar |
-
-### 5.3. Pruebas de los motores DC
-
-Se realizarán pruebas individuales de los dos motores DC antes de incorporarlos a la secuencia automática.
-
-El primer motor deberá accionar los rodillos y permitir la rotación de la papa. El segundo deberá producir el movimiento de basculación del conjunto.
-
-Se registrarán los siguientes parámetros:
-
-- Sentido de giro.
-- Velocidad de funcionamiento.
-- Consumo de corriente.
-- Respuesta ante las órdenes de control.
-- Estabilidad durante el funcionamiento.
-- Temperatura de los motores durante los ensayos.
-
-**Figura 7.** Prueba de accionamiento de los motores DC mediante el módulo L298N.  
-*[Insertar fotografía del ensayo.]*
-
-### 5.4. Pruebas de los servomotores
-
-Los dos servomotores serán evaluados mediante el controlador PCA9685.
-
-Se comprobará que puedan alcanzar las posiciones necesarias para abrir y cerrar las compuertas de la tolva.
-
-Las pruebas deberán permitir determinar los ángulos de operación adecuados y verificar que los movimientos no generen interferencias mecánicas.
-
-| Servomotor | Función | Posición de apertura | Posición de cierre |
-|---|---|---|---|
-| Servo 1 | Primera compuerta | Por determinar | Por determinar |
-| Servo 2 | Segunda compuerta | Por determinar | Por determinar |
-
-**Figura 8.** Prueba de control de los servomotores mediante PCA9685.  
-*[Insertar fotografía del ensayo.]*
-
-### 5.5. Verificación de los controles de operación
-
-Se comprobará el funcionamiento de los botones START y STOP.
-
-El botón START deberá permitir iniciar la secuencia de trabajo cuando el sistema se encuentre en condiciones adecuadas. El botón STOP deberá permitir detener el proceso y evitar que continúe una secuencia de accionamiento no deseada.
-
-También se evaluará el indicador luminoso previsto para comunicar el estado de funcionamiento.
-
-## 6. Integración del sistema de visión artificial
-
-### 6.1. Configuración del entorno computacional
-
-En el TRL 3 se comprobó la ejecución del modelo YOLOv8n-cls exportado a NCNN mediante Google Colab.
-
-Para el TRL 4 se contempla trasladar esta ejecución a la Raspberry Pi 4B de 4 GB, que constituye la unidad de procesamiento seleccionada para el prototipo.
-
-La implementación local deberá incluir:
-
-- Configuración del sistema operativo.
-- Instalación de las dependencias necesarias.
-- Preparación del entorno de ejecución NCNN.
-- Copia y comprobación de los archivos del modelo.
-- Configuración de la cámara.
-- Implementación del programa de clasificación.
-
-La comprobación permitirá determinar si la Raspberry Pi dispone de recursos suficientes para ejecutar el modelo durante el funcionamiento del prototipo.
-
-**Figura 9.** Configuración del entorno de ejecución del modelo NCNN en Raspberry Pi.  
-*[Insertar captura del entorno configurado.]*
-
-### 6.2. Integración de la cámara y la iluminación
-
-La cámara deberá instalarse en una posición que permita observar la superficie de la papa mientras gira sobre los rodillos.
-
-Se utilizará iluminación LED para reducir las variaciones de exposición y mejorar la uniformidad de las imágenes.
-
-Durante los ensayos se revisarán:
-
-1. La detección de la papa dentro del campo de visión.
-2. El enfoque y la nitidez de las imágenes.
-3. La estabilidad de la iluminación.
-4. La presencia de sombras y reflejos.
-5. La capacidad de capturar diferentes vistas durante la rotación.
-
-**Figura 10.** Disposición de la cámara y la iluminación LED en la estación de inspección.  
-*[Insertar fotografía del montaje óptico.]*
-
-### 6.3. Pruebas del sensor TCRT5000
-
-El sensor TCRT5000 se contempla como elemento de detección de presencia del tubérculo en la zona de inspección.
-
-Se deberá comprobar que su señal cambie de manera consistente cuando una papa ingrese en la región de detección.
-
-Los ensayos considerarán diferentes posiciones del tubérculo y condiciones de iluminación para identificar posibles limitaciones de detección.
-
-| Prueba | Resultado |
-|---|---|
-| Detección sin papa | Por registrar |
-| Detección con papa | Por registrar |
-| Respuesta ante diferentes posiciones | Por evaluar |
-| Estabilidad de la señal | Por evaluar |
-| Comunicación con Raspberry Pi | Por verificar |
-
-### 6.4. Ejecución local del clasificador NCNN
-
-El modelo YOLOv8n-cls utiliza dos categorías operativas:
-
-- **Buen estado:** papa que cumple los criterios visuales de aceptación definidos para el conjunto de datos.
-- **Defectuoso:** papa que presenta alguna de las alteraciones externas consideradas para el rechazo.
-
-El modelo trabaja con imágenes de 224 × 224 píxeles y genera una predicción acompañada de puntuaciones de confianza.
-
-La prueba en Raspberry Pi deberá permitir registrar:
-
-- Carga correcta del modelo.
-- Tiempo de inferencia por imagen.
-- Categoría predicha.
-- Confianza de la predicción.
-- Uso de memoria.
-- Estabilidad de ejecución.
-
-**Figura 11.** Resultado de ejecución del clasificador NCNN en Raspberry Pi.  
-*[Insertar captura de una predicción obtenida localmente.]*
-
-Se debe diferenciar la confianza proporcionada por el modelo de la exactitud real de clasificación. Para determinar esta última se necesitará comparar las predicciones con etiquetas de referencia previamente establecidas.
-
-## 7. Integración de los subsistemas
-
-### 7.1. Secuencia general de funcionamiento
-
-Una vez verificados los componentes individuales, se deberá integrar la alimentación, la inspección visual, el procesamiento computacional y la descarga.
-
-La secuencia de operación propuesta es la siguiente:
-
-| Etapa | Operación | Elementos involucrados |
+| Fase | Subsistemas integrados | Verificación prevista |
 |---|---|---|
-| 1. Inicio | Activación mediante START y comprobación del estado inicial. | Raspberry Pi y botones. |
-| 2. Dosificación | Ingreso de una papa a la zona intermedia. | Tolva y servomotor 1. |
-| 3. Liberación | Descarga de la papa sobre los rodillos. | Servomotor 2. |
-| 4. Detección | Confirmación de presencia del tubérculo. | TCRT5000. |
-| 5. Inspección | Rotación de la papa y captura de diferentes vistas. | Rodillos, motor DC 1, cámara e iluminación. |
-| 6. Procesamiento | Análisis de imágenes y determinación de la categoría. | Raspberry Pi y modelo NCNN. |
-| 7. Decisión | Selección de la salida correspondiente. | Programa de control. |
-| 8. Descarga | Inclinación del conjunto hacia la salida seleccionada. | Motor DC 2. |
-| 9. Retorno | Recuperación de la posición inicial. | Motor DC 2 y mecanismo basculante. |
-| 10. Repetición | Preparación para el siguiente ciclo. | Sistema completo. |
+| F1 | Alimentación eléctrica y unidad de control | Encendido, alimentación y comunicación con los módulos |
+| F2 | Raspberry Pi y servomotores | Accionamiento de las compuertas de la tolva |
+| F3 | F2 y rodillos | Liberación, recepción y giro de la papa |
+| F4 | F3, cámara e iluminación | Captura de imágenes durante la inspección |
+| F5 | F4 y modelo de clasificación | Procesamiento local y obtención de una categoría |
+| F6 | F5 y mecanismo de basculación | Descarga hacia la salida correspondiente |
+| F7 | Sistema completo | Ejecución de ciclos integrados de clasificación |
 
-**Figura 12.** Diagrama de flujo de la secuencia integrada de Kartoffelmachine.  
-*[Insertar diagrama actualizado del programa de control.]*
+La ejecución de estas fases deberá documentarse mediante fotografías, videos, registros de funcionamiento y mediciones realizadas durante los ensayos.
 
-### 7.2. Coordinación entre procesamiento y accionamiento
+## 4. Sistema bajo validación
 
-Uno de los aspectos más importantes de la integración es la correspondencia entre la decisión del clasificador y el movimiento del mecanismo de descarga.
+### 4.1. Descripción general del prototipo
 
-La Raspberry Pi deberá recibir la información de la cámara, ejecutar la clasificación y conservar el resultado asociado con la papa que se encuentra en la estación de inspección.
+Kartoffelmachine está compuesto por una estructura mecánica que permite alimentar, posicionar, inspeccionar y separar individualmente las papas. Su funcionamiento se basa en una tolva tubular con dos compuertas accionadas por servomotores, dos rodillos paralelos que permiten hacer girar el tubérculo y un mecanismo móvil que realiza la descarga mediante basculación.
 
-Después de obtener la decisión, el programa enviará la orden correspondiente al controlador del motor de basculación.
+Durante la inspección, una cámara obtiene imágenes de la superficie de la papa. Estas imágenes son procesadas por un modelo de clasificación desarrollado con YOLOv8n-cls. Según la categoría obtenida, el sistema de control determina hacia qué lado debe inclinarse el mecanismo para realizar la descarga.
 
-La coordinación deberá impedir que el mecanismo descargue una papa antes de finalizar el análisis de sus imágenes.
+**Figura 1. Vista general del diseño tridimensional de Kartoffelmachine.**
 
-Asimismo, el sistema deberá evitar el ingreso de una nueva papa mientras el mecanismo de inspección se encuentre inclinado o realizando el retorno a su posición inicial.
+![Modelo tridimensional general de Kartoffelmachine](../../../Recursos/Imágenes/TRL4/Figura_01_Modelo_General_Kartoffelmachine.png)
 
-### 7.3. Estados del sistema
+*Fuente: Elaboración del Equipo 10. Incorporar una captura del modelo CAD correspondiente a la Revisión D.*
 
-Para organizar el programa de control se propone utilizar los siguientes estados:
+**Figura 2. Ensamblaje físico del prototipo y disposición de sus principales componentes.**
 
-| Estado | Descripción |
+![Ensamblaje físico de Kartoffelmachine](../../../Recursos/Imágenes/TRL4/Figura_02_Ensamblaje_Fisico.png)
+
+*Fuente: Elaboración del Equipo 10. Incorporar una fotografía del prototipo físico una vez ensamblado.*
+
+### 4.2. Componentes principales
+
+Los componentes considerados para la integración se organizan en los siguientes subsistemas:
+
+| Subsistema | Componentes principales | Función |
+|---|---|---|
+| Mecánico | Estructura, soportes, tolva tubular, compuertas, rodillos, ejes, engranajes y rodamientos | Sostener, alimentar, posicionar y descargar las papas |
+| Control | Raspberry Pi 4B de 4 GB, botones START/STOP e indicador luminoso | Coordinar las operaciones del sistema |
+| Actuadores | Dos motores DC y dos servomotores | Accionar los rodillos, la basculación y las compuertas |
+| Electrónico | Driver L298N y módulo PCA9685 | Controlar los motores DC y los servomotores |
+| Sensado y visión | Sensor TCRT5000, cámara e iluminación LED | Detectar la presencia de la papa y obtener imágenes |
+| Inteligencia artificial | Modelo YOLOv8n-cls en formato NCNN | Clasificar las imágenes en dos categorías |
+
+### 4.3. Subsistema mecánico
+
+El sistema mecánico comprende los elementos encargados de recibir y desplazar la papa durante el proceso de inspección. La estructura principal sostiene la tolva, los rodillos y el mecanismo de descarga.
+
+La tolva tubular permite almacenar temporalmente las papas y conducirlas hacia la zona de inspección. Para controlar su liberación se consideran dos compuertas accionadas independientemente mediante servomotores. Esta configuración busca evitar que ingresen dos tubérculos simultáneamente.
+
+Los dos rodillos paralelos cumplen la función de sostener y hacer girar la papa para exponer diferentes partes de su superficie ante la cámara. Su movimiento se encuentra asociado a un motor DC y a los elementos de transmisión correspondientes.
+
+Finalmente, el mecanismo basculante permite inclinar el conjunto de inspección hacia una de las dos salidas. Este movimiento se realiza mediante un segundo motor DC y debe retornar a su posición inicial antes de comenzar el siguiente ciclo.
+
+**Figura 3. Detalle de los rodillos, la tolva y el mecanismo de descarga.**
+
+![Detalle de los mecanismos de Kartoffelmachine](../../../Recursos/Imágenes/TRL4/Figura_03_Detalle_Mecanismos.png)
+
+*Fuente: Elaboración del Equipo 10. Incorporar una captura CAD o fotografías de los componentes mecánicos.*
+
+### 4.4. Subsistema electrónico y de control
+
+La unidad principal de procesamiento considerada es una Raspberry Pi 4 Model B con 4 GB de memoria RAM [4]. Esta placa coordina las señales de entrada y salida, procesa las imágenes y envía las órdenes necesarias para controlar los actuadores.
+
+Para el accionamiento se consideran dos módulos externos:
+
+- **L298N:** destinado al control de los dos motores DC.
+- **PCA9685:** destinado a generar las señales PWM para los dos servomotores.
+
+El sensor TCRT5000 permite detectar la presencia del tubérculo en la zona de inspección. La cámara obtiene las imágenes que posteriormente serán procesadas por el modelo de clasificación, mientras que la iluminación LED busca mantener condiciones visuales más estables.
+
+| Elemento | Función prevista |
 |---|---|
-| Reposo | El equipo espera la orden de inicio. |
-| Alimentación | Las compuertas permiten el ingreso de una papa. |
-| Detección | Se comprueba la presencia del tubérculo. |
-| Inspección | Los rodillos hacen girar la papa y se capturan imágenes. |
-| Clasificación | El modelo procesa las imágenes y genera una decisión. |
-| Descarga aceptada | El conjunto bascula hacia la salida de papas aceptadas. |
-| Descarga rechazada | El conjunto bascula hacia la salida de papas rechazadas. |
-| Retorno | El mecanismo recupera su posición inicial. |
-| Detención | El sistema interrumpe la secuencia de operación. |
+| Raspberry Pi 4B | Procesamiento de imágenes y coordinación del sistema |
+| Driver L298N | Control de los motores DC |
+| Módulo PCA9685 | Control de los servomotores |
+| Motor DC 1 | Accionamiento de los rodillos |
+| Motor DC 2 | Accionamiento del mecanismo basculante |
+| Servo 1 | Accionamiento de la primera compuerta |
+| Servo 2 | Accionamiento de la segunda compuerta |
+| Sensor TCRT5000 | Detección de presencia de la papa |
+| Cámara | Captura de imágenes |
+| Iluminación LED | Iluminación de la zona de inspección |
+| Botones START/STOP | Inicio y detención del proceso |
 
-Esta organización permitirá identificar errores durante la ejecución y evitar órdenes incompatibles entre los actuadores.
+**Figura 4. Esquema de conexiones de los componentes electrónicos.**
 
-## 8. Protocolo de pruebas experimentales
+![Esquema de conexiones electrónicas](../../../Recursos/Imágenes/TRL4/Figura_04_Conexiones_Electronicas.png)
 
-### 8.1. Condiciones generales
+*Fuente: Elaboración del Equipo 10. Incorporar el esquema actualizado de conexiones elaborado en EasyEDA o el diagrama de cableado utilizado durante el montaje.*
 
-Las pruebas se realizarán en un ambiente de laboratorio, con el prototipo supervisado y utilizando papas de muestra.
+La alimentación deberá distribuirse de acuerdo con los requerimientos eléctricos de cada componente. La Raspberry Pi utiliza una alimentación regulada compatible con sus especificaciones, mientras que los motores y servomotores requieren una fuente capaz de suministrar la corriente necesaria. Las tierras deberán conectarse de manera común cuando corresponda, respetando las condiciones de cada módulo.
 
-Antes de cada ensayo se deberá verificar:
+No se debe conectar directamente la línea de 12 V de los motores a los pines GPIO de la Raspberry Pi, debido a que estos trabajan con señales de 3,3 V [4].
 
-- La correcta sujeción de los componentes mecánicos.
-- La ausencia de conexiones eléctricas expuestas.
-- La estabilidad de la alimentación.
-- La libertad de movimiento de los mecanismos.
-- La correcta inicialización de la Raspberry Pi.
-- La disponibilidad del modelo de clasificación.
+### 4.5. Subsistema de visión artificial
 
-Las pruebas deberán documentarse mediante fotografías, videos y tablas de resultados.
+El sistema de visión artificial utiliza un modelo YOLOv8n-cls desarrollado para clasificar imágenes en dos categorías:
 
-### 8.2. Prueba de alimentación individual
+- **Buen estado:** papa que cumple con los criterios visuales establecidos para su aceptación.
+- **Defectuoso:** papa que presenta alteraciones externas consideradas como motivo de rechazo.
 
-**Objetivo:** comprobar que el mecanismo de dosificación permita liberar una sola papa por ciclo.
+En el TRL 3 se realizaron pruebas preliminares del modelo en Google Colab. Para esta etapa se plantea ejecutar el modelo exportado en formato NCNN directamente en la Raspberry Pi 4B [8], [9], [10].
+
+Las imágenes consideradas para la inferencia tienen una resolución de entrada de 224 × 224 píxeles. Durante la integración se deberá comprobar que la cámara permita obtener imágenes enfocadas, con iluminación suficiente y con una cobertura adecuada de la superficie del tubérculo.
+
+La confianza entregada por el modelo no debe confundirse con la exactitud real de clasificación. Esta última deberá determinarse comparando las predicciones con las etiquetas de referencia de un conjunto de papas que no haya sido utilizado durante el entrenamiento.
+
+**Figura 5. Flujo de captura y procesamiento de imágenes.**
+
+![Proceso de captura y clasificación](../../../Recursos/Imágenes/TRL4/Figura_05_Flujo_Vision_Artificial.png)
+
+*Fuente: Elaboración del Equipo 10. Incorporar una captura del proceso de inferencia o una representación del flujo de procesamiento.*
+
+## 5. Integración de los subsistemas
+
+### 5.1. Integración mecánica
+
+La integración mecánica comprende el ensamblaje de las piezas diseñadas en CAD y la instalación de los elementos de transmisión y accionamiento.
+
+Las piezas fabricadas mediante impresión 3D en PLA deberán revisarse antes del montaje para identificar deformaciones, defectos de impresión o variaciones dimensionales que puedan afectar su ajuste. Posteriormente, se realizará el acoplamiento de los soportes, ejes, rodamientos, engranajes y demás componentes.
+
+Durante esta actividad se deberá verificar:
+
+1. Que las piezas encajen sin generar esfuerzos excesivos.
+2. Que los rodillos se encuentren alineados y puedan girar libremente.
+3. Que los engranajes y elementos de transmisión no presenten interferencias.
+4. Que las compuertas puedan abrirse y cerrarse sin bloquearse.
+5. Que el mecanismo basculante pueda inclinarse hacia ambos lados.
+6. Que el conjunto pueda retornar a su posición inicial.
+
+**Figura 6. Proceso de fabricación y ensamblaje de las piezas impresas en PLA.**
+
+![Fabricación y ensamblaje de piezas](../../../Recursos/Imágenes/TRL4/Figura_06_Fabricacion_Ensamblaje_PLA.png)
+
+*Fuente: Elaboración del Equipo 10. Incorporar fotografías de las piezas impresas y del proceso de ensamblaje.*
+
+### 5.2. Integración electrónica
+
+La integración electrónica se realizará conectando la Raspberry Pi con los módulos de accionamiento, el sensor y los elementos de entrada y salida.
+
+Antes de energizar el sistema se deberá comprobar la continuidad de las conexiones, la polaridad de las fuentes y la ausencia de cortocircuitos. También se verificará la comunicación I2C con el PCA9685 y la respuesta del driver L298N.
+
+Las conexiones deberán organizarse de forma que los motores y servomotores no afecten el suministro eléctrico de la unidad de procesamiento. Se deberá comprobar el comportamiento de los componentes tanto individualmente como durante su funcionamiento simultáneo.
+
+**Figura 7. Montaje de los módulos electrónicos y conexiones con la Raspberry Pi.**
+
+![Montaje electrónico del prototipo](../../../Recursos/Imágenes/TRL4/Figura_07_Montaje_Electronico.png)
+
+*Fuente: Elaboración del Equipo 10. Incorporar una fotografía real del montaje electrónico.*
+
+### 5.3. Integración del software
+
+La integración del software comprende la configuración de la Raspberry Pi, la instalación de las dependencias necesarias y la ejecución local del modelo de clasificación en formato NCNN.
+
+El programa de control deberá coordinar las señales del sensor, la captura de imágenes, la inferencia del modelo y el accionamiento de los motores y servomotores.
+
+La secuencia de control deberá evitar que se ejecute una descarga antes de obtener el resultado de clasificación. Asimismo, deberá impedir que una nueva papa ingrese mientras el mecanismo se encuentre inclinado o retornando a su posición inicial.
+
+Los parámetros que deberán registrarse durante esta etapa son:
+
+| Parámetro | Resultado |
+|---|---|
+| Carga correcta del modelo NCNN | Por verificar |
+| Ejecución local en Raspberry Pi 4B | Por verificar |
+| Tiempo de inferencia por imagen | Por medir |
+| Uso de memoria | Por medir |
+| Captura correcta de imágenes | Por verificar |
+| Estabilidad durante la ejecución | Por evaluar |
+
+## 6. Secuencia de funcionamiento integrada
+
+El proceso de clasificación se desarrolla mediante una secuencia de operaciones coordinadas. Cada papa debe ingresar individualmente, permanecer en la zona de inspección durante la captura de imágenes y ser descargada según el resultado obtenido.
+
+### 6.1. Diagrama de funcionamiento
+
+```mermaid
+flowchart TD
+    A["Inicio: sistema en reposo"] --> B["Accionamiento de primera compuerta"]
+    B --> C["Ingreso de una papa a la zona intermedia"]
+    C --> D["Cierre de primera compuerta"]
+    D --> E["Apertura de segunda compuerta"]
+    E --> F["Liberación de la papa hacia los rodillos"]
+    F --> G["Detección de presencia"]
+    G --> H["Giro de rodillos"]
+    H --> I["Captura de imágenes"]
+    I --> J["Procesamiento con YOLOv8n-cls"]
+    J --> K{"Resultado de clasificación"}
+    K -->|"Buen estado"| L["Basculación hacia salida de aceptadas"]
+    K -->|"Defectuoso"| M["Basculación hacia salida de rechazadas"]
+    L --> N["Retorno a posición inicial"]
+    M --> N
+    N --> O["Preparación del siguiente ciclo"]
+    O --> B
+```
+
+*Figura 8. Secuencia integrada de funcionamiento de Kartoffelmachine. Elaboración del Equipo 10.*
+
+### 6.2. Descripción de las etapas
+
+| Etapa | Operación | Resultado esperado |
+|---|---|---|
+| 1. Inicio | Se acciona el botón START | Sistema habilitado para operar |
+| 2. Dosificación | La primera compuerta permite el ingreso de una papa | Ingreso individual |
+| 3. Liberación | La segunda compuerta libera la papa | Tubérculo sobre los rodillos |
+| 4. Detección | El sensor identifica la presencia del tubérculo | Confirmación de papa en la estación |
+| 5. Inspección | Los rodillos hacen girar la papa | Exposición de distintas partes de la superficie |
+| 6. Captura | La cámara obtiene imágenes | Imágenes disponibles para el procesamiento |
+| 7. Clasificación | El modelo analiza las imágenes | Categoría asignada |
+| 8. Descarga | El mecanismo bascula hacia una salida | Separación según la clasificación |
+| 9. Retorno | El mecanismo vuelve a su posición inicial | Sistema preparado para otro ciclo |
+
+El botón STOP deberá permitir detener el proceso de manera segura. El programa de control deberá contemplar las condiciones necesarias para evitar movimientos incompatibles entre los mecanismos.
+
+## 7. Procedimiento experimental y validación en laboratorio
+
+La validación se realizará mediante pruebas individuales y pruebas integradas. Cada ensayo deberá contar con un registro que permita identificar las condiciones de ejecución, el número de repeticiones, los resultados y las observaciones.
+
+Los criterios de aceptación presentados son propuestas iniciales que deberán revisarse con el equipo y el docente antes de ejecutar los ensayos.
+
+### 7.1. Prueba de alimentación y dosificación
+
+**Objetivo:** comprobar que la tolva y sus dos compuertas permitan liberar una papa por ciclo.
 
 **Procedimiento:**
 
 1. Colocar varias papas en la tolva.
-2. Activar el mecanismo de alimentación.
-3. Registrar el movimiento de la primera compuerta.
-4. Comprobar el ingreso de una papa a la zona intermedia.
-5. Activar la segunda compuerta.
-6. Registrar la caída del tubérculo hacia los rodillos.
-7. Repetir el procedimiento con diferentes muestras.
+2. Activar el mecanismo de dosificación.
+3. Observar la apertura y cierre de la primera compuerta.
+4. Verificar el ingreso de una papa a la zona intermedia.
+5. Comprobar que la segunda compuerta libere el tubérculo hacia los rodillos.
+6. Registrar las alimentaciones correctas, las dobles alimentaciones y los atascos.
 
-**Indicadores:**
+| Indicador | Registro |
+|---|---|
+| Número de ciclos realizados | Por registrar |
+| Papas liberadas correctamente | Por registrar |
+| Dobles alimentaciones | Por registrar |
+| Atascos | Por registrar |
+| Tiempo promedio de alimentación | Por medir |
 
-- Número de ciclos realizados.
-- Número de papas liberadas correctamente.
-- Casos de doble alimentación.
-- Casos de atasco.
+**Criterio propuesto:** obtener al menos 95 % de ciclos con alimentación individual correcta en una muestra mínima de 50 ciclos, sin atascos que requieran intervención manual.
 
-La proporción de ciclos con alimentación correcta podrá calcularse mediante:
+### 7.2. Prueba de rotación de los rodillos
 
-\[
-P_a=\frac{N_a}{N_t}\times100
-\]
-
-Donde:
-
-- \(P_a\): porcentaje de alimentación correcta.
-- \(N_a\): número de ciclos con alimentación correcta.
-- \(N_t\): número total de ciclos realizados.
-
-### 8.3. Prueba de rotación e inspección
-
-**Objetivo:** comprobar que los rodillos permitan hacer girar el tubérculo de manera estable.
+**Objetivo:** verificar que los rodillos puedan sostener y hacer girar la papa durante la inspección.
 
 **Procedimiento:**
 
-1. Colocar una papa sobre los dos rodillos.
-2. Activar el motor DC encargado de la rotación.
-3. Observar el desplazamiento angular del tubérculo.
-4. Comprobar que permanezca dentro de la zona de inspección.
-5. Capturar imágenes durante el movimiento.
-6. Registrar los casos de deslizamiento o pérdida de estabilidad.
+1. Colocar una papa sobre los rodillos.
+2. Activar el motor DC encargado del movimiento.
+3. Observar la estabilidad del tubérculo.
+4. Registrar deslizamientos, caídas o interferencias.
+5. Comprobar que se puedan obtener diferentes vistas de la superficie.
 
-**Indicadores:**
+| Indicador | Registro |
+|---|---|
+| Número de papas evaluadas | Por registrar |
+| Rotación estable | Por verificar |
+| Deslizamientos | Por registrar |
+| Caídas | Por registrar |
+| Tiempo de inspección | Por medir |
 
-- Continuidad de la rotación.
-- Estabilidad del tubérculo.
-- Calidad de las imágenes.
-- Presencia de deslizamiento.
-- Tiempo necesario para completar la inspección.
+**Criterio propuesto:** conseguir que al menos el 95 % de las pruebas mantenga la papa en la zona de inspección, permitiendo obtener imágenes útiles sin caídas.
 
-### 8.4. Prueba de clasificación computacional
+### 7.3. Prueba de captura de imágenes
 
-**Objetivo:** evaluar la ejecución del modelo de clasificación con imágenes capturadas durante las pruebas.
-
-**Procedimiento:**
-
-1. Preparar un conjunto de papas con etiquetas de referencia.
-2. Capturar imágenes mediante la cámara instalada.
-3. Procesar las fotografías utilizando el modelo NCNN.
-4. Registrar la categoría predicha.
-5. Comparar la predicción con la etiqueta de referencia.
-6. Identificar los errores de clasificación.
-
-Se podrá construir una matriz de confusión:
-
-| Clasificación real / Predicción | Buen estado | Defectuoso |
-|---|---:|---:|
-| Buen estado | Verdaderos positivos de la clase | Falsos negativos de la clase |
-| Defectuoso | Falsos positivos de la clase | Verdaderos positivos de la clase |
-
-Para evitar ambigüedades, los resultados también deberán analizarse mediante métricas específicas para cada categoría, como precisión, sensibilidad y F1-score.
-
-La exactitud global se calculará mediante:
-
-\[
-Accuracy=\frac{N_{\text{aciertos}}}{N_{\text{muestras}}}\times100
-\]
-
-Los resultados deberán calcularse con muestras identificadas y etiquetas de referencia, evitando utilizar las mismas imágenes de entrenamiento como única evidencia de validación.
-
-### 8.5. Prueba de descarga por basculación
-
-**Objetivo:** verificar que el conjunto de rodillos permita descargar la papa hacia la salida seleccionada.
+**Objetivo:** verificar que la cámara y la iluminación permitan obtener imágenes adecuadas para la clasificación.
 
 **Procedimiento:**
 
-1. Colocar una papa en la estación de inspección.
-2. Generar una decisión de clasificación.
-3. Enviar la orden correspondiente al motor de basculación.
-4. Registrar la inclinación del conjunto.
-5. Comprobar la descarga completa.
-6. Verificar el retorno a la posición inicial.
+1. Ubicar una papa en la estación de inspección.
+2. Encender la iluminación LED.
+3. Activar la captura de imágenes.
+4. Comprobar el enfoque y el encuadre.
+5. Registrar la calidad de las imágenes obtenidas desde diferentes posiciones.
 
-Se deberá repetir la prueba para ambas salidas.
+| Indicador | Registro |
+|---|---|
+| Número de imágenes capturadas | Por registrar |
+| Imágenes enfocadas | Por registrar |
+| Imágenes con iluminación adecuada | Por registrar |
+| Imágenes descartadas | Por registrar |
+| Cobertura visual de la superficie | Por evaluar |
 
-### 8.6. Prueba del ciclo integrado
+**Criterio propuesto:** obtener al menos 90 % de imágenes enfocadas y utilizables para el procesamiento.
 
-**Objetivo:** comprobar que los subsistemas puedan ejecutar de manera coordinada la secuencia completa.
+### 7.4. Prueba del clasificador en Raspberry Pi
+
+**Objetivo:** comprobar que el modelo YOLOv8n-cls en formato NCNN pueda ejecutarse directamente en la Raspberry Pi 4B.
 
 **Procedimiento:**
 
-1. Activar el sistema mediante START.
-2. Alimentar una papa mediante las dos compuertas.
-3. Detectar su presencia en los rodillos.
-4. Activar la rotación.
-5. Capturar las imágenes necesarias.
-6. Ejecutar el modelo de clasificación.
-7. Determinar la salida correspondiente.
-8. Accionar el mecanismo de basculación.
-9. Comprobar la descarga y el retorno.
-10. Registrar el resultado del ciclo.
+1. Configurar el entorno de ejecución en la Raspberry Pi.
+2. Instalar las dependencias necesarias.
+3. Copiar el modelo exportado en formato NCNN.
+4. Ejecutar el modelo utilizando imágenes capturadas por la cámara.
+5. Registrar las categorías y los niveles de confianza obtenidos.
+6. Medir el tiempo de inferencia y observar la estabilidad de ejecución.
 
-El ensayo permitirá identificar fallas relacionadas con la sincronización, los tiempos de respuesta y la comunicación entre los subsistemas.
+| Indicador | Registro |
+|---|---|
+| Modelo cargado correctamente | Por verificar |
+| Imágenes procesadas | Por registrar |
+| Tiempo promedio de inferencia | Por medir |
+| Uso de memoria | Por medir |
+| Errores de ejecución | Por registrar |
 
-| Indicador | Resultado |
+La evaluación de clasificación deberá realizarse con muestras etiquetadas previamente. Se recomienda utilizar papas distintas de las empleadas durante el entrenamiento para evitar una estimación demasiado optimista del desempeño.
+
+### 7.5. Prueba del mecanismo de basculación
+
+**Objetivo:** comprobar que el mecanismo pueda descargar la papa hacia ambas salidas y retornar a su posición inicial.
+
+**Procedimiento:**
+
+1. Colocar una papa sobre los rodillos.
+2. Accionar el motor DC encargado de la basculación.
+3. Verificar la inclinación hacia la primera salida.
+4. Comprobar que la papa se descargue completamente.
+5. Repetir el procedimiento hacia la segunda salida.
+6. Verificar el retorno del mecanismo a su posición inicial.
+
+| Indicador | Registro |
+|---|---|
+| Descargas hacia salida de aceptadas | Por registrar |
+| Descargas hacia salida de rechazadas | Por registrar |
+| Retornos correctos | Por registrar |
+| Interferencias mecánicas | Por registrar |
+| Tiempo de descarga y retorno | Por medir |
+
+**Criterio propuesto:** conseguir al menos 95 % de descargas hacia la salida indicada, sin bloqueos ni daños visibles ocasionados por el mecanismo.
+
+### 7.6. Prueba del ciclo integrado
+
+**Objetivo:** verificar el funcionamiento coordinado de todos los subsistemas durante el proceso completo de clasificación.
+
+**Procedimiento:**
+
+1. Colocar un conjunto de papas previamente identificadas.
+2. Iniciar el sistema mediante el botón START.
+3. Verificar la dosificación individual.
+4. Comprobar la detección y rotación del tubérculo.
+5. Registrar la captura y el procesamiento de las imágenes.
+6. Comprobar que la decisión de clasificación corresponda con la orden de descarga.
+7. Verificar el retorno del mecanismo.
+8. Registrar los errores y las interrupciones durante el proceso.
+
+**Criterio propuesto:** completar una serie inicial de 10 ciclos integrados sin acciones incompatibles entre los mecanismos. Posteriormente, ampliar el número de repeticiones para obtener una evaluación más representativa.
+
+| Indicador | Registro |
 |---|---|
 | Ciclos totales ejecutados | Por registrar |
 | Ciclos completados correctamente | Por registrar |
 | Errores de alimentación | Por registrar |
-| Errores de clasificación | Por registrar |
+| Errores de captura o clasificación | Por registrar |
 | Errores de descarga | Por registrar |
-| Tiempo promedio por ciclo | Por medir |
 | Interrupciones del sistema | Por registrar |
+| Tiempo promedio por ciclo | Por medir |
 
-## 9. Evaluación de resultados y criterios de aceptación
+### 7.7. Matriz de resultados experimentales
 
-La evaluación del TRL 4 deberá considerar tanto el funcionamiento individual de los componentes como la respuesta del sistema integrado.
+Los resultados deberán completarse después de realizar las pruebas. No se asignarán valores hasta contar con mediciones y evidencias.
 
-Se propone utilizar los siguientes criterios para determinar si las pruebas se completaron satisfactoriamente:
+| Prueba | Número de ensayos | Resultado obtenido | Evidencia | Estado |
+|---|---:|---|---|---|
+| Alimentación y dosificación | Por registrar | Por registrar | Fotografía/video | Pendiente |
+| Rotación de rodillos | Por registrar | Por registrar | Fotografía/video | Pendiente |
+| Captura de imágenes | Por registrar | Por registrar | Imágenes obtenidas | Pendiente |
+| Clasificación en Raspberry Pi | Por registrar | Por registrar | Registro de ejecución | Pendiente |
+| Basculación | Por registrar | Por registrar | Fotografía/video | Pendiente |
+| Ciclo integrado | Por registrar | Por registrar | Video del ciclo | Pendiente |
 
-| Subsistema | Criterio de evaluación | Evidencia requerida |
+## 8. Evaluación del desempeño del clasificador
+
+Para evaluar el modelo de clasificación se utilizará una matriz de confusión, considerando la categoría **defectuoso** como clase positiva.
+
+| Real / Predicción | Defectuoso | Buen estado |
+|---|---:|---:|
+| Defectuoso | Verdadero positivo (VP) | Falso negativo (FN) |
+| Buen estado | Falso positivo (FP) | Verdadero negativo (VN) |
+
+A partir de estos valores se podrán calcular los indicadores:
+
+**Exactitud (Accuracy):**
+
+$$
+Accuracy=\frac{VP+VN}{VP+VN+FP+FN}\times100
+$$
+
+**Precisión:**
+
+$$
+Precision=\frac{VP}{VP+FP}
+$$
+
+**Sensibilidad:**
+
+$$
+Sensibilidad=\frac{VP}{VP+FN}
+$$
+
+**Puntaje F1:**
+
+$$
+F1=2\cdot\frac{Precision\cdot Sensibilidad}{Precision+Sensibilidad}
+$$
+
+La sensibilidad es especialmente importante para identificar papas defectuosas, debido a que un falso negativo representa una papa defectuosa clasificada como apta.
+
+Además de las métricas de clasificación, se deberá registrar el tiempo de inferencia en la Raspberry Pi, ya que el procesamiento debe completarse antes de que el mecanismo realice la descarga.
+
+## 9. Limitaciones y riesgos técnicos
+
+Durante la integración pueden presentarse dificultades relacionadas con el comportamiento mecánico, la alimentación eléctrica, la captura de imágenes y la coordinación del software.
+
+| Riesgo identificado | Posible consecuencia | Medida de evaluación o prevención |
 |---|---|---|
-| Alimentación | Liberación individual de papas sin atascos durante los ensayos. | Videos y registro de ciclos. |
-| Rodillos | Rotación continua y estabilidad del tubérculo. | Videos y mediciones de velocidad. |
-| Basculación | Descarga hacia ambas salidas y retorno del mecanismo. | Videos de funcionamiento. |
-| Electrónica | Comunicación y accionamiento sin conexiones incorrectas. | Mediciones eléctricas y pruebas funcionales. |
-| Cámara e iluminación | Captura de imágenes enfocadas y utilizables. | Fotografías de las pruebas. |
-| Sensor TCRT5000 | Detección consistente de presencia. | Registro de señales. |
-| Clasificador NCNN | Ejecución local y generación de predicciones. | Capturas, registros y tiempos de inferencia. |
-| Sistema integrado | Ejecución coordinada de un ciclo de clasificación. | Registro audiovisual y tabla de resultados. |
+| Atasco en la tolva | Interrupción de la alimentación | Revisar geometría y apertura de compuertas |
+| Ingreso de dos papas | Error de inspección | Verificar la dosificación individual |
+| Deslizamiento en los rodillos | Inspección incompleta | Revisar separación, alineación y velocidad |
+| Vibraciones mecánicas | Imágenes poco nítidas | Revisar fijaciones y estabilidad |
+| Iluminación irregular | Clasificación inconsistente | Ajustar posición e intensidad de iluminación |
+| Tiempo elevado de inferencia | Retraso en la descarga | Medir el procesamiento local |
+| Corriente insuficiente | Reinicio o falla de componentes | Verificar las fuentes de alimentación |
+| Error de sincronización | Descarga incorrecta | Implementar estados y condiciones de control |
+| Desgaste de piezas PLA | Pérdida de ajuste o resistencia | Inspeccionar las piezas durante los ciclos |
 
-Los criterios son propuestas de evaluación y deberán ajustarse a las condiciones reales del prototipo. No representan resultados ya obtenidos.
+La utilización de piezas impresas en PLA requiere considerar las condiciones de carga, temperatura y desgaste. Asimismo, las pruebas en laboratorio no permiten asegurar por sí solas el comportamiento del prototipo en condiciones reales de poscosecha.
 
-## 10. Seguridad y consideraciones experimentales
+## 10. Relación entre TRL 3 y TRL 4
 
-Durante las pruebas se deberán considerar las condiciones de seguridad asociadas con el movimiento de motores, engranajes y mecanismos de basculación.
-
-Las principales precauciones serán:
-
-1. Evitar el contacto directo con engranajes y ejes en movimiento.
-2. Desconectar la alimentación antes de modificar las conexiones eléctricas.
-3. Verificar la polaridad y los niveles de tensión antes de energizar los módulos.
-4. Evitar sobrecargar los servomotores y motores DC.
-5. Supervisar la temperatura de los componentes durante los ensayos.
-6. Mantener despejada la trayectoria de movimiento del mecanismo basculante.
-7. Utilizar el botón STOP ante comportamientos inesperados.
-8. Evitar que las manos ingresen en las zonas de atrapamiento durante el funcionamiento.
-
-También se deberá considerar que el PLA puede presentar deformaciones o fallas ante esfuerzos excesivos, temperaturas elevadas o uniones sometidas a cargas repetitivas.
-
-Las pruebas deberán realizarse con supervisión y sin introducir condiciones de operación que superen las capacidades conocidas de los componentes.
-
-## 11. Resultados esperados y evidencias de validación
-
-La integración experimental de Kartoffelmachine permitirá obtener evidencias sobre el comportamiento de los subsistemas en condiciones controladas.
-
-Los principales resultados que se busca documentar son:
-
-1. Ensamblaje físico de la estructura y los mecanismos fabricados mediante impresión 3D.
-2. Funcionamiento de las dos compuertas de alimentación.
-3. Rotación de la papa sobre los dos rodillos de inspección.
-4. Movimiento de basculación y descarga hacia ambas salidas.
-5. Accionamiento de los motores DC y servomotores mediante sus respectivos controladores.
-6. Detección de presencia mediante el sensor TCRT5000.
-7. Captura de imágenes mediante la cámara y la iluminación LED.
-8. Ejecución local del modelo NCNN en la Raspberry Pi 4B.
-9. Correspondencia entre las predicciones y las órdenes de descarga.
-10. Ejecución coordinada de ciclos experimentales de clasificación.
-
-Para respaldar estos resultados se deberá conservar:
-
-- Fotografías del ensamblaje.
-- Videos de los mecanismos en funcionamiento.
-- Capturas de la ejecución del programa.
-- Mediciones de tensión y corriente.
-- Registros de velocidad y tiempos de operación.
-- Resultados de clasificación.
-- Tabla de incidencias y modificaciones realizadas.
-
-## 12. Limitaciones y actividades pendientes
-
-Aunque la integración en laboratorio permitirá avanzar hacia una validación más completa, existirán aspectos que deberán seguir evaluándose.
-
-### 12.1. Limitaciones mecánicas
-
-El comportamiento de las piezas impresas dependerá de sus dimensiones reales, tolerancias, orientación de impresión y porcentaje de relleno. También será necesario estudiar el desgaste de las uniones y la estabilidad del sistema después de varios ciclos.
-
-### 12.2. Limitaciones electrónicas
-
-La operación simultánea de los motores y servomotores puede producir variaciones en el consumo eléctrico. Por ello, será necesario comprobar que las fuentes de alimentación puedan suministrar la corriente requerida sin afectar la estabilidad de la Raspberry Pi.
-
-### 12.3. Limitaciones computacionales
-
-La ejecución local del modelo NCNN deberá evaluarse considerando el tiempo de inferencia, la memoria disponible y la estabilidad del procesamiento. Las condiciones reales de captura pueden producir imágenes diferentes de las utilizadas durante las pruebas iniciales en Google Colab.
-
-### 12.4. Limitaciones de clasificación
-
-El modelo reconoce dos categorías de apariencia externa. Sin embargo, su desempeño dependerá de la diversidad de las muestras, los criterios de etiquetado, la iluminación y las condiciones de captura.
-
-Las predicciones no permiten determinar defectos internos ni garantizar la inocuidad de las papas.
-
-### 12.5. Limitaciones de integración
-
-La coordinación entre alimentación, captura, clasificación y descarga puede generar errores de sincronización. Será necesario comprobar que cada orden corresponda a la papa que se encuentra en la estación de inspección.
-
-La validación en laboratorio tampoco equivale a demostrar un funcionamiento continuo bajo condiciones reales de procesamiento poscosecha.
-
-## 13. Relación entre TRL 3 y TRL 4
-
-El avance hacia TRL 4 representa la transición desde la comprobación analítica y experimental de funciones individuales hacia la integración de los componentes en un sistema físico.
+La transición del TRL 3 al TRL 4 representa el paso de una prueba de concepto basada en diseños, simulaciones y pruebas computacionales preliminares hacia la integración y evaluación experimental de los componentes.
 
 | Aspecto | TRL 3 | TRL 4 |
 |---|---|---|
-| Diseño mecánico | Modelo CAD y animación del funcionamiento. | Ensamblaje y comprobación de mecanismos físicos. |
-| Estructura | Simulación estática del soporte. | Evaluación experimental de soportes y uniones. |
-| Electrónica | Esquemático, PCB y verificación DRC. | Comprobación de conexiones y accionamiento de componentes. |
-| Inteligencia artificial | Pruebas del modelo NCNN en Google Colab. | Ejecución local y evaluación con imágenes capturadas por el sistema. |
-| Alimentación | Diseño de tolva y compuertas. | Pruebas físicas de dosificación. |
-| Inspección | Diseño de rodillos y cámara. | Pruebas de rotación y adquisición de imágenes. |
-| Clasificación física | Descarga representada mediante animación CAD. | Pruebas de descarga mediante basculación. |
-| Integración | Funciones desarrolladas por separado. | Validación de subsistemas integrados en laboratorio. |
+| Diseño mecánico | Modelo CAD, animación y simulación estructural del soporte | Ensamblaje físico y evaluación de los mecanismos |
+| Fabricación | Preparación de archivos y parámetros de impresión 3D | Fabricación, inspección y montaje de piezas |
+| Electrónica | Diseño de PCB y verificación DRC | Conexiones y accionamiento de componentes reales |
+| Inteligencia artificial | Pruebas preliminares del modelo NCNN en Google Colab | Ejecución local en Raspberry Pi y evaluación con imágenes capturadas |
+| Sensado | Selección del sensor TCRT5000 | Verificación de detección de presencia |
+| Alimentación | Diseño del mecanismo de tolva y compuertas | Comprobación de dosificación individual |
+| Inspección | Diseño de rodillos y sistema de visión | Pruebas de rotación y captura de imágenes |
+| Descarga | Representación del mecanismo en el diseño | Comprobación física de la basculación |
+| Integración | Desarrollo de funciones por separado | Coordinación de los subsistemas en laboratorio |
 
-La diferencia fundamental es que el TRL 3 permitió demostrar determinadas funciones mediante simulaciones y pruebas parciales, mientras que el TRL 4 busca comprobar experimentalmente su comportamiento conjunto.
+La evidencia obtenida durante las pruebas permitirá determinar qué funciones se encuentran operativas y cuáles requieren modificaciones antes de avanzar hacia una etapa de validación en condiciones más representativas.
 
-## 14. Conclusiones
+## 11. Conclusiones
 
-1. El TRL 4 representa una etapa de integración experimental para Kartoffelmachine, en la que se busca comprobar el funcionamiento coordinado de los subsistemas mecánicos, electrónicos y computacionales desarrollados durante las etapas anteriores.
+1. El TRL 4 representa una etapa de integración y validación experimental de los subsistemas mecánicos, electrónicos y computacionales de Kartoffelmachine, tomando como base los diseños y pruebas preliminares desarrollados durante el TRL 3.
 
-2. El ensamblaje de las piezas fabricadas mediante impresión 3D permitirá evaluar las dimensiones, uniones, soportes y condiciones de movimiento que fueron definidas previamente en el modelo CAD.
+2. La integración del sistema permitirá evaluar el funcionamiento de la tolva, las compuertas, los rodillos y el mecanismo de basculación, verificando que las operaciones mecánicas puedan ejecutarse de manera coordinada.
 
-3. Las pruebas de los motores DC y servomotores permitirán verificar el accionamiento de los rodillos, la basculación del conjunto y la dosificación individual de las papas.
+3. La ejecución local del modelo YOLOv8n-cls en formato NCNN permitirá determinar si la Raspberry Pi 4B cuenta con las condiciones necesarias para procesar las imágenes y generar una decisión dentro del ciclo de funcionamiento. 
 
-4. La integración de la Raspberry Pi 4B, la cámara, el sensor TCRT5000 y los controladores L298N y PCA9685 permitirá comprobar la comunicación entre los elementos de adquisición, procesamiento y actuación.
+4. Las pruebas de alimentación, captura de imágenes, clasificación y descarga permitirán identificar fallas de integración y establecer las modificaciones necesarias para mejorar el funcionamiento del prototipo.
 
-5. La ejecución local del modelo YOLOv8n-cls en formato NCNN permitirá evaluar su funcionamiento en la plataforma computacional seleccionada para el prototipo, considerando los tiempos de inferencia y la estabilidad de ejecución.
+5. El nivel TRL 4 solo podrá considerarse alcanzado cuando los componentes y subsistemas integrados hayan sido validados en laboratorio y exista evidencia experimental suficiente que respalde el cumplimiento de los criterios de aceptación establecidos. Si las pruebas no se completan o los criterios no se cumplen, el avance deberá reportarse como parcial.
 
-6. Las pruebas del sistema integrado permitirán determinar si existe correspondencia entre la detección de presencia, la captura de imágenes, la decisión del clasificador y la descarga hacia la salida correspondiente.
+## 12. Trabajo pendiente y actividades posteriores
 
-7. La validación en laboratorio permitirá identificar limitaciones mecánicas, eléctricas y computacionales que deberán corregirse antes de evaluar el prototipo en condiciones de operación más cercanas a las reales.
+Para completar la validación propuesta se deberán realizar las siguientes actividades:
 
-En conjunto, el TRL 4 busca establecer evidencia experimental de que los principales componentes de Kartoffelmachine pueden integrarse y operar de manera coordinada bajo condiciones controladas. La finalización de esta etapa dependerá de la ejecución satisfactoria de los ensayos y de la documentación de sus resultados, constituyendo la base para avanzar hacia pruebas posteriores del prototipo en condiciones de funcionamiento más representativas.
+1. Finalizar la fabricación de las piezas mecánicas y verificar sus dimensiones.
+2. Completar el ensamblaje de la estructura, la tolva, los rodillos y el mecanismo basculante.
+3. Instalar los motores DC, los servomotores y los módulos de control.
+4. Verificar las conexiones eléctricas y la estabilidad de la alimentación.
+5. Configurar la Raspberry Pi y ejecutar el modelo NCNN localmente.
+6. Comprobar el funcionamiento del sensor TCRT5000 y de la cámara.
+7. Ejecutar las pruebas individuales y posteriormente los ciclos integrados.
+8. Registrar los resultados, fallas, correcciones y evidencias experimentales.
+9. Actualizar el diseño y el programa de control según los resultados obtenidos.
+
+Una vez completada la validación en laboratorio, el proyecto podrá considerar las actividades correspondientes a niveles posteriores de madurez tecnológica, orientadas a evaluar el prototipo en condiciones más representativas de su aplicación.
+
+## 13. Evidencias y anexos
+
+Para respaldar el desarrollo del TRL 4 se deberán incorporar las siguientes evidencias:
+
+| Anexo | Evidencia requerida |
+|---|---|
+| Anexo A | Fotografías de las piezas fabricadas mediante impresión 3D |
+| Anexo B | Fotografías del ensamblaje mecánico |
+| Anexo C | Fotografías del montaje electrónico y conexiones |
+| Anexo D | Capturas de la Raspberry Pi ejecutando el modelo NCNN |
+| Anexo E | Imágenes capturadas durante la inspección |
+| Anexo F | Videos de las pruebas individuales de actuadores |
+| Anexo G | Videos de la secuencia integrada de clasificación |
+| Anexo H | Tablas de mediciones y resultados experimentales |
+
+Las fotografías y videos deberán corresponder a las pruebas realmente realizadas por el equipo. Cada evidencia deberá incluir una descripción breve y, cuando sea posible, la fecha de ejecución.
 
 ---
 
-## 15. Referencias bibliográficas (IEEE)
+## 14. Referencias bibliográficas (IEEE)
 
 [1] NASA, “Technology Readiness Levels (TRLs),” *Earth Science Technology Office*. [En línea]. Disponible: https://esto.nasa.gov/trl/
 
-[2] SimScale GmbH, “Static Analysis,” *SimScale Documentation*. [En línea]. Disponible: https://www.simscale.com/docs/analysis-types/static/
+[2] Equipo 10, “Kartoffelmachine — Revisión D: modelo tridimensional, animación y archivos de fabricación,” Proyecto Integrador 2026-II, Universidad Peruana Cayetano Heredia, 2026.
 
-[3] Ultralytics, “Image Classification,” *Ultralytics Documentation*. [En línea]. Disponible: https://docs.ultralytics.com/tasks/classify/
+[3] Equipo 10, “Evaluación estructural del soporte C14 en SimScale, diseño de PCB en EasyEDA Pro y pruebas del clasificador NCNN,” Proyecto Integrador 2026-II, Universidad Peruana Cayetano Heredia, 2026.
 
-[4] Ultralytics, “NCNN Export,” *Ultralytics Documentation*. [En línea]. Disponible: https://docs.ultralytics.com/integrations/ncnn/
+[4] Raspberry Pi Ltd., “Raspberry Pi 4 Model B — Product Brief.” [En línea]. Disponible: https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-product-brief.pdf
 
-[5] Raspberry Pi Ltd., “Raspberry Pi 4 Model B — Product Brief.” [En línea]. Disponible: https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-product-brief.pdf
+[5] STMicroelectronics, “L298: Dual full-bridge driver,” hoja de datos DS0218, rev. 5, oct. 2023. [En línea]. Disponible: https://www.st.com/en/product/L298
 
-[6] EasyEDA, “Design Rule Check (DRC),” *EasyEDA Documentation*. [En línea]. Disponible: https://docs.easyeda.com/
+[6] NXP Semiconductors, “PCA9685: 16-channel, 12-bit PWM Fm+ I²C-bus LED controller,” hoja de datos, rev. 4, abr. 2015. [En línea]. Disponible: https://www.nxp.com/products/PCA9685
 
-[7] Equipo 10, “Kartoffelmachine — Revisión D: modelo tridimensional, animación y archivos de fabricación,” Proyecto Integrador, Universidad Peruana Cayetano Heredia, 2026.
+[7] Vishay Semiconductors, “TCRT5000, TCRT5000L: Reflective optical sensor with transistor output,” hoja de datos, doc. n.º 83760. [En línea]. Disponible: https://www.vishay.com/en/product/83760/
 
-[8] Equipo 10, “Evaluación estructural del soporte C14 en SimScale, diseño de PCB en EasyEDA Pro y pruebas del clasificador NCNN,” Proyecto Integrador, Universidad Peruana Cayetano Heredia, 2026.
+[8] Ultralytics, “Image Classification,” *Ultralytics Documentation*. [En línea]. Disponible: https://docs.ultralytics.com/tasks/classify/
 
-[9] Equipo 10, “TRL 1 — Identificación y documentación de los principios científicos y tecnológicos de Kartoffelmachine,” Proyecto Integrador 2026-II, Universidad Peruana Cayetano Heredia, 2026.
+[9] Ultralytics, “Tencent NCNN Export,” *Ultralytics Documentation*. [En línea]. Disponible: https://docs.ultralytics.com/integrations/ncnn/
 
-[10] Equipo 10, “TRL 2 — Formulación del concepto tecnológico y diseño conceptual del sistema de clasificación de papas Chaucha,” Proyecto Integrador 2026-II, Universidad Peruana Cayetano Heredia, 2026.
+[10] Tencent, “NCNN: high-performance neural network inference framework,” repositorio GitHub. [En línea]. Disponible: https://github.com/Tencent/ncnn
 
-[11] Equipo 10, “TRL 3 — Prueba de concepto y evaluación preliminar de los subsistemas de clasificación de papas Chaucha,” Proyecto Integrador 2026-II, Universidad Peruana Cayetano Heredia, 2026.
+[11] SimScale GmbH, “Static Analysis,” *SimScale Documentation*. [En línea]. Disponible: https://www.simscale.com/docs/analysis-types/static/
+
+[12] EasyEDA, “Check DRC,” *EasyEDA Pro Documentation*. [En línea]. Disponible: https://prodocs.easyeda.com/en/pcb/design-check-drc/
