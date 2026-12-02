@@ -506,9 +506,9 @@ La evidencia obtenida durante las pruebas permitirá determinar qué funciones s
 
 2. La integración del sistema permitirá evaluar el funcionamiento de la tolva, las compuertas, los rodillos y el mecanismo de basculación, verificando que las operaciones mecánicas puedan ejecutarse de manera coordinada.
 
-3. La ejecución local del modelo YOLOv8n-cls en formato NCNN permitirá determinar si la Raspberry Pi 4B cuenta con las condiciones necesarias para procesar las imágenes y generar una decisión dentro del ciclo de funcionamiento. 
+3. La ejecución local del modelo YOLOv8n-cls en formato NCNN permitirá determinar si la Raspberry Pi 4B cuenta con las condiciones necesarias para procesar las imágenes y generar una decisión dentro del ciclo de funcionamiento. **[Completar con los resultados experimentales.]**
 
-4. Las pruebas de alimentación, captura de imágenes, clasificación y descarga permitirán identificar fallas de integración y establecer las modificaciones necesarias para mejorar el funcionamiento del prototipo.
+4. Las pruebas de alimentación, captura de imágenes, clasificación y descarga permitirán identificar fallas de integración y establecer las modificaciones necesarias para mejorar el funcionamiento del prototipo. **[Completar con los resultados experimentales.]**
 
 5. El nivel TRL 4 solo podrá considerarse alcanzado cuando los componentes y subsistemas integrados hayan sido validados en laboratorio y exista evidencia experimental suficiente que respalde el cumplimiento de los criterios de aceptación establecidos. Si las pruebas no se completan o los criterios no se cumplen, el avance deberá reportarse como parcial.
 
