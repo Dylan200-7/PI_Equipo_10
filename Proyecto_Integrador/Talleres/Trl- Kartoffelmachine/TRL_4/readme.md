@@ -472,7 +472,8 @@ Durante la integración pueden presentarse dificultades relacionadas con el comp
 | Ingreso de dos papas | Error de inspección | Verificar la dosificación individual |
 | Deslizamiento en los rodillos | Inspección incompleta | Revisar separación, alineación y velocidad |
 | Vibraciones mecánicas | Imágenes poco nítidas | Revisar fijaciones y estabilidad |
-| Variaciones de la luz del entorno | Clasificación inconsistente | Mantener condiciones de luz estables y ajustar la posición de la cámara | Tiempo elevado de inferencia | Retraso en la descarga | Medir el procesamiento local |
+| Variaciones de la luz del entorno | Clasificación inconsistente | Mantener condiciones de luz estables y ajustar la posición de la cámara | 
+| Tiempo elevado de inferencia | Retraso en la descarga | Medir el procesamiento local |
 | Corriente insuficiente | Reinicio o falla de componentes | Verificar las fuentes de alimentación |
 | Error de sincronización | Descarga incorrecta | Implementar estados y condiciones de control |
 | Desgaste de piezas PLA | Pérdida de ajuste o resistencia | Inspeccionar las piezas durante los ciclos |
