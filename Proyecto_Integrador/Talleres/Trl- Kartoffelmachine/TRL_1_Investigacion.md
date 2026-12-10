@@ -2,7 +2,7 @@
 
 ## Identificación y documentación de los principios científicos y tecnológicos
 
-**Proyecto:** Kartoffelmachine — Sistema mecatrónico para la inspección visual y clasificación de papas comercialmente denominadas «Chaucha».  
+**Proyecto:** Kartoffelmachine — Sistema mecatrónico para la inspección visual y clasificación de la papa Criolla, comercialmente denominada como «Chaucha».  
 **Universidad:** Universidad Peruana Cayetano Heredia (UPCH)  
 **Curso:** Proyecto Integrador 2026-II  
 **Equipo:** 10  
@@ -14,9 +14,9 @@ En esta etapa se estudian los fundamentos científicos de la inspección visual 
 
 ## 1. Introducción y problemática
 
-La papa forma parte de la alimentación cotidiana de muchas familias peruanas y es una fuente de ingresos para productores y comerciantes. Su importancia no termina con la cosecha: durante el almacenamiento, transporte y venta, las condiciones de manejo influyen en cuánto producto puede aprovecharse. La FAO señala que fortalecer esta cadena requiere atender también los procesos posteriores a la cosecha [1].
+El cultivo de papa es clave para la subsistencia y la seguridad alimentaria de muchas familias en Perú, en especial de la zona andina. No obstante, su importancia no termina con la cosecha: durante el almacenamiento, transporte y venta, las condiciones de manejo influyen en cuánto producto puede aprovecharse. La FAO señala que fortalecer esta cadena requiere atender también los procesos posteriores a la cosecha [1].
 
-En la selección poscosecha se evalúan características como tamaño, forma, color, integridad de la superficie y presencia de daños visibles. Cuando esta selección se realiza a simple vista, dos personas pueden tomar decisiones distintas sobre una misma papa, sobre todo si la luz o los criterios de evaluación cambian. De igual manera, clasificar solamente por peso o dimensiones no permite reconocer por sí solo todas las alteraciones que aparecen en la cáscara [2], [3].
+En la selección poscosecha se evalúan características como tamaño, forma, color, uniformidad de la superficie y presencia de daños visibles. Cuando esta selección se realiza a simple vista, dos personas pueden tomar decisiones distintas sobre una misma papa, dependiendo de las condiciones en las que se encuenren. De igual manera, clasificar solamente por peso o dimensiones no permite reconocer por sí solo todas las alteraciones que aparecen en la cáscara [2], [3].
 
 La visión artificial permite capturar imágenes y analizar características del producto de manera no destructiva. La investigación en procesamiento digital de imágenes y aprendizaje profundo ha demostrado que es posible identificar ciertos atributos geométricos y defectos externos en papas, bajo condiciones de estudio definidas [2]–[4].
 
@@ -24,7 +24,7 @@ La visión artificial permite capturar imágenes y analizar características del
 
 ### 1.1. Delimitación del producto de estudio
 
-El nombre común «papa Chaucha» puede emplearse para distintos materiales cultivados. En Cajamarca, por ejemplo, se han estudiado como «chauchas» varios cultivares del grupo Phureja [5]. A su vez, el banco de germoplasma del Centro Internacional de la Papa distingue las entidades taxonómicas *Solanum phureja* y *Solanum × chaucha* [6]. Por esta razón, antes de formar el conjunto de imágenes de Kartoffelmachine será necesario precisar qué papas se estudiarán y registrar su procedencia.
+La papa Chaucha Amarilla (Solanum phureja) es una variedad nativa cultivada principalmente en las provincias de Cajamarca y Chota, en el departamento de Cajamarca, Perú. Se caracteriza por su adaptación a las condiciones agroecológicas de la sierra norte, a altitudes comprendidas entre los 2400 y 2700 m s. n. m. Su producción está destinada principalmente al consumo en fresco y a la elaboración de purés [13]. A su vez, el banco de germoplasma del Centro Internacional de la Papa distingue las entidades taxonómicas *Solanum phureja* y *Solanum × chaucha* [6]. Por esta razón, antes de formar el conjunto de imágenes de Kartoffelmachine será necesario precisar qué papas se estudiarán y registrar su procedencia.
 
 Esta aclaración importa porque una papa de piel rojiza, amarilla o con textura particular no necesariamente está en mal estado. Las categorías de clasificación deberán definirse mediante criterios visuales observables, consistentes y documentados antes del etiquetado del conjunto de datos.
 
@@ -180,7 +180,7 @@ El ODS 9 comprende la promoción de la innovación y el desarrollo tecnológico 
 
 ## 8. Conclusiones del TRL 1
 
-1. La revisión bibliográfica permitió identificar principios científicos relevantes para la inspección visual de papas: formación y captura de imágenes, análisis de características superficiales, adquisición multivista y aprendizaje automático [2]–[4].
+1. La revisión bibliográfica permitió identificar principios científicos relevantes para la inspección visual de papas: formación y captura de imágenes, análisis de características superficiales, adquisición multivista y aprendizaje automático [2]-[4].
 2. Las investigaciones consultadas reportan resultados experimentales favorables en aplicaciones específicas, pero esos valores **no constituyen resultados propios de Kartoffelmachine** ni garantizan el rendimiento con papa Chaucha [2]–[4].
 3. Las patentes revisadas documentan soluciones previas que combinan observación óptica, orientación del producto y clasificación automatizada [7]–[9].
 4. Se identificaron variables críticas para las etapas posteriores: identidad varietal, criterio de calidad visual, iluminación, cantidad y representatividad de imágenes, cobertura de la superficie y limitaciones de la inspección externa.
@@ -213,5 +213,7 @@ El ODS 9 comprende la promoción de la innovación y el desarrollo tecnológico 
 [11] Naciones Unidas, “Objetivo 9: Construir infraestructuras resilientes, promover la industrialización sostenible y fomentar la innovación.” [En línea]. Disponible: https://www.un.org/sustainabledevelopment/es/infrastructure/
 
 [12] NASA, “Technology Readiness Levels (TRLs),” Earth Science Technology Office. [En línea]. Disponible: https://esto.nasa.gov/trl/
+
+[13] L. Palomino Flores et al., Caracterización morfológica y agronómica de 61 variedades nativas de papa. Perú: Instituto Nacional de Innovación Agraria (INIA), 2009, p. 65. [En línea]. Disponible: https://repositorio.midagri.gob.pe/bitstream/20.500.13036/734/1/Palomino-Caracterizaci%C3%B3n_morfologica_agronomica_61_variedades_nativas_papa.pdf  
 
 ---
