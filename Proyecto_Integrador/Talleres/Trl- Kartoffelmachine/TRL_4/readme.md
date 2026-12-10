@@ -134,7 +134,6 @@ El sensor TCRT5000 permite detectar la presencia del tubérculo en la zona de in
 | Servo 2 | Accionamiento de la segunda compuerta |
 | Sensor TCRT5000 | Detección de presencia de la papa |
 | Cámara | Captura de imágenes |
-| Iluminación LED | Iluminación de la zona de inspección |
 | Botones START/STOP | Inicio y detención del proceso |
 
 **Figura 4. Esquema de conexiones de los componentes electrónicos.**
@@ -156,7 +155,7 @@ El sistema de visión artificial utiliza un modelo YOLOv8n-cls desarrollado para
 
 En el TRL 3 se realizaron pruebas preliminares del modelo en Google Colab. Para esta etapa se plantea ejecutar el modelo exportado en formato NCNN directamente en la Raspberry Pi 4B [8], [9], [10].
 
-Las imágenes consideradas para la inferencia tienen una resolución de entrada de 224 × 224 píxeles. Durante la integración se deberá comprobar que la cámara permita obtener imágenes enfocadas, con iluminación suficiente y con una cobertura adecuada de la superficie del tubérculo.
+Las imágenes consideradas para la inferencia tienen una resolución de entrada de 224 × 224 píxeles. Durante la integración se deberá comprobar que la cámara permita obtener imágenes enfocadas, con luz suficiente y con una cobertura adecuada de la superficie del tubérculo.
 
 La confianza entregada por el modelo no debe confundirse con la exactitud real de clasificación. Esta última deberá determinarse comparando las predicciones con las etiquetas de referencia de un conjunto de papas que no haya sido utilizado durante el entrenamiento.
 
@@ -254,7 +253,7 @@ flowchart TD
 
 | Etapa | Operación | Resultado esperado |
 |---|---|---|
-| 1. Inicio | Se acciona el botón START | Sistema habilitado para operar |
+| 1. Inicio | Se da la orden de inicio desde el programa de control | Sistema habilitado para operar |
 | 2. Dosificación | La primera compuerta permite el ingreso de una papa | Ingreso individual |
 | 3. Liberación | La segunda compuerta libera la papa | Tubérculo sobre los rodillos |
 | 4. Detección | El sensor identifica la presencia del tubérculo | Confirmación de papa en la estación |
@@ -264,7 +263,7 @@ flowchart TD
 | 8. Descarga | El mecanismo bascula hacia una salida | Separación según la clasificación |
 | 9. Retorno | El mecanismo vuelve a su posición inicial | Sistema preparado para otro ciclo |
 
-El botón STOP deberá permitir detener el proceso de manera segura. El programa de control deberá contemplar las condiciones necesarias para evitar movimientos incompatibles entre los mecanismos.
+El programa de control deberá permitir detener el proceso de manera segura. El programa de control deberá contemplar las condiciones necesarias para evitar movimientos incompatibles entre los mecanismos.
 
 ## 7. Procedimiento experimental y validación en laboratorio
 
@@ -319,21 +318,20 @@ Los criterios de aceptación presentados son propuestas iniciales que deberán r
 
 ### 7.3. Prueba de captura de imágenes
 
-**Objetivo:** verificar que la cámara y la iluminación permitan obtener imágenes adecuadas para la clasificación.
+**Objetivo:** verificar que la cámara permita obtener imágenes adecuadas para la clasificación.
 
 **Procedimiento:**
 
 1. Ubicar una papa en la estación de inspección.
-2. Encender la iluminación LED.
-3. Activar la captura de imágenes.
-4. Comprobar el enfoque y el encuadre.
-5. Registrar la calidad de las imágenes obtenidas desde diferentes posiciones.
+2. Activar la captura de imágenes.
+3. Comprobar el enfoque y el encuadre.
+4. Registrar la calidad de las imágenes obtenidas desde diferentes posiciones.
 
 | Indicador | Registro |
 |---|---|
 | Número de imágenes capturadas | Por registrar |
 | Imágenes enfocadas | Por registrar |
-| Imágenes con iluminación adecuada | Por registrar |
+| Imágenes con exposicion adecuada | Por registrar |
 | Imágenes descartadas | Por registrar |
 | Cobertura visual de la superficie | Por evaluar |
 
@@ -392,7 +390,7 @@ La evaluación de clasificación deberá realizarse con muestras etiquetadas pre
 **Procedimiento:**
 
 1. Colocar un conjunto de papas previamente identificadas.
-2. Iniciar el sistema mediante el botón START.
+2. Iniciar el sistema mediante la orden de inicio del programa de control.
 3. Verificar la dosificación individual.
 4. Comprobar la detección y rotación del tubérculo.
 5. Registrar la captura y el procesamiento de las imágenes.
@@ -474,8 +472,7 @@ Durante la integración pueden presentarse dificultades relacionadas con el comp
 | Ingreso de dos papas | Error de inspección | Verificar la dosificación individual |
 | Deslizamiento en los rodillos | Inspección incompleta | Revisar separación, alineación y velocidad |
 | Vibraciones mecánicas | Imágenes poco nítidas | Revisar fijaciones y estabilidad |
-| Iluminación irregular | Clasificación inconsistente | Ajustar posición e intensidad de iluminación |
-| Tiempo elevado de inferencia | Retraso en la descarga | Medir el procesamiento local |
+| Variaciones de la luz del entorno | Clasificación inconsistente | Mantener condiciones de luz estables y ajustar la posición de la cámara | Tiempo elevado de inferencia | Retraso en la descarga | Medir el procesamiento local |
 | Corriente insuficiente | Reinicio o falla de componentes | Verificar las fuentes de alimentación |
 | Error de sincronización | Descarga incorrecta | Implementar estados y condiciones de control |
 | Desgaste de piezas PLA | Pérdida de ajuste o resistencia | Inspeccionar las piezas durante los ciclos |
