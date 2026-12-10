@@ -190,7 +190,7 @@ No es posible concluir todavía que el componente sea seguro ante todas las carg
 
 ### 6.1. Esquemático de control
 
-Se diseñó en EasyEDA Pro una PCB principal para organizar las conexiones de la Raspberry Pi 4B y de los módulos periféricos. El esquema se separó por funciones: computadora de control, servomotores, motores DC, finales de carrera, botones, iluminación y alimentación.
+Se diseñó en EasyEDA Pro una PCB principal para organizar las conexiones de la Raspberry Pi 4B y de los módulos periféricos. El esquema se separó por funciones: computadora de control, servomotores, motores DC, finales de carrera y alimentación.
 
 ![Esquemático principal de Kartoffelmachine](Imagenes/PCB_01_Esquematico_General.png)
 
@@ -335,9 +335,9 @@ Las pruebas físicas de los **dos motores DC** y los **dos servomotores** siguen
 
 El esquema de control contempla el uso del **L298N** para los motores DC y del **PCA9685** para las señales de los servomotores. El funcionamiento de estas conexiones y la adaptación de señales de la PCB deberán comprobarse en banco antes de conectar la transmisión mecánica definitiva.
 
-### 9.3. Sensor de presencia, cámara e iluminación
+### 9.3. Sensor de presencia y cámara 
 
-La comprobación del sensor **TCRT5000** y del sistema de captura también se encuentra en proceso. Falta validar la detección de una papa en la ubicación prevista y comprobar la respuesta de la cámara bajo las condiciones reales de iluminación. La selección e integración final de la cámara, así como la definición del encuadre y la distancia de trabajo, deben resolverse antes de comparar las predicciones obtenidas en laboratorio con las de la máquina.
+La comprobación del sensor **TCRT5000** y del sistema de captura también se encuentra en proceso. Falta validar la detección de una papa en la ubicación prevista y comprobar la respuesta de la cámara bajo las condiciones reales de luz del entorno. La selección e integración final de la cámara, así como la definición del encuadre y la distancia de trabajo, deben resolverse antes de comparar las predicciones obtenidas en laboratorio con las de la máquina.
 
 ### 9.4. Pruebas mecánicas y funcionamiento integrado
 
@@ -356,7 +356,7 @@ En consecuencia, aún no se dispone de resultados medidos de clasificación auto
 | Impresión 3D | Tres camas laminadas, parámetros y estimación de PLA y tiempo | Fabricación en proceso |
 | Raspberry Pi 4B | Plataforma seleccionada y entorno en configuración | En proceso |
 | Motores y servos | Arquitectura de conexión prevista | Pruebas físicas en proceso |
-| Sensor, cámara e iluminación | Arquitectura de adquisición prevista | Pruebas e integración en proceso |
+| Sensor y cámara | Arquitectura de adquisición prevista | Pruebas e integración en proceso |
 | Sistema completo | Secuencia definida en CAD y animación | Ensamblaje y validación funcional pendientes |
 
 ## 11. Discusión
