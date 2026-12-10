@@ -36,7 +36,7 @@ Integrar y evaluar los subsistemas mecánicos, electrónicos y computacionales d
 2. Verificar el funcionamiento del sistema de alimentación, la rotación de los rodillos y el mecanismo de basculación.
 3. Comprobar las conexiones eléctricas y la comunicación entre la Raspberry Pi 4B, los módulos de control y los actuadores.
 4. Implementar y ejecutar el modelo YOLOv8n-cls en formato NCNN directamente en la Raspberry Pi.
-5. Evaluar el funcionamiento del sensor de presencia, la cámara y el sistema de iluminación.
+5. Evaluar el funcionamiento del sensor de presencia y la cámara.
 6. Integrar la secuencia de alimentación, inspección, clasificación y descarga.
 7. Registrar los resultados, errores y modificaciones identificados durante las pruebas de laboratorio.
 
@@ -56,7 +56,7 @@ La integración se realizará de manera incremental para identificar posibles fa
 | F1 | Alimentación eléctrica y unidad de control | Encendido, alimentación y comunicación con los módulos |
 | F2 | Raspberry Pi y servomotores | Accionamiento de las compuertas de la tolva |
 | F3 | F2 y rodillos | Liberación, recepción y giro de la papa |
-| F4 | F3, cámara e iluminación | Captura de imágenes durante la inspección |
+| F4 | F3 y cámara| Captura de imágenes durante la inspección |
 | F5 | F4 y modelo de clasificación | Procesamiento local y obtención de una categoría |
 | F6 | F5 y mecanismo de basculación | Descarga hacia la salida correspondiente |
 | F7 | Sistema completo | Ejecución de ciclos integrados de clasificación |
@@ -90,10 +90,10 @@ Los componentes considerados para la integración se organizan en los siguientes
 | Subsistema | Componentes principales | Función |
 |---|---|---|
 | Mecánico | Estructura, soportes, tolva tubular, compuertas, rodillos, ejes, engranajes y rodamientos | Sostener, alimentar, posicionar y descargar las papas |
-| Control | Raspberry Pi 4B de 4 GB, botones START/STOP e indicador luminoso | Coordinar las operaciones del sistema |
+| Control | Raspberry Pi 4B de 4 GB| Coordinar las operaciones del sistema |
 | Actuadores | Dos motores DC y dos servomotores | Accionar los rodillos, la basculación y las compuertas |
 | Electrónico | Driver L298N y módulo PCA9685 | Controlar los motores DC y los servomotores |
-| Sensado y visión | Sensor TCRT5000, cámara e iluminación LED | Detectar la presencia de la papa y obtener imágenes |
+| Sensado y visión | Sensor TCRT5000 y cámara| Detectar la presencia de la papa y obtener imágenes |
 | Inteligencia artificial | Modelo YOLOv8n-cls en formato NCNN | Clasificar las imágenes en dos categorías |
 
 ### 4.3. Subsistema mecánico
@@ -121,7 +121,7 @@ Para el accionamiento se consideran dos módulos externos:
 - **L298N:** destinado al control de los dos motores DC.
 - **PCA9685:** destinado a generar las señales PWM para los dos servomotores.
 
-El sensor TCRT5000 permite detectar la presencia del tubérculo en la zona de inspección. La cámara obtiene las imágenes que posteriormente serán procesadas por el modelo de clasificación, mientras que la iluminación LED busca mantener condiciones visuales más estables.
+El sensor TCRT5000 permite detectar la presencia del tubérculo en la zona de inspección. La cámara obtiene las imágenes que posteriormente serán procesadas por el modelo de clasificación.
 
 | Elemento | Función prevista |
 |---|---|
