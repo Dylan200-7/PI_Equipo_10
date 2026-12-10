@@ -78,13 +78,13 @@ Los requerimientos principales se resumen a continuación:
 | R1 | Recibir y dosificar una papa por ciclo | Evitar que dos tubérculos ocupen al mismo tiempo la zona de inspección. |
 | R2 | Manipular papas de formas y tamaños variables | Adaptar el equipo a la geometría irregular del producto. |
 | R3 | Orientar la papa para observar diferentes superficies | Disminuir las regiones que quedan ocultas en una sola fotografía. |
-| R4 | Capturar imágenes con iluminación estable | Reducir sombras y variaciones que dificulten el análisis visual. |
+| R4 | Capturar imágenes con una posición de cámara y condiciones de luz estables | Reducir variaciones que dificulten el análisis visual. |
 | R5 | Identificar características externas mediante procesamiento de imágenes | Producir una decisión de clasificación basada en criterios definidos. |
 | R6 | Separar físicamente las papas según el resultado | Traducir la decisión digital a una acción mecánica. |
 | R7 | Coordinar sensores, motores y actuadores | Evitar errores de secuencia y descargas incorrectas. |
 | R8 | Evitar golpes, atascos y presión excesiva | Reducir posibles daños ocasionados por el propio mecanismo. |
 | R9 | Emplear componentes accesibles y una estructura compacta | Favorecer el montaje, transporte y mantenimiento del prototipo universitario. |
-| R10 | Contar con controles de inicio y detención | Permitir una operación supervisada y la interrupción del proceso. |
+| R10 | Permitir el inicio y la detención del proceso desde el programa de control | Permitir una operación supervisada y la interrupción del proceso. |
 | R11 | Mantener condiciones eléctricas seguras y estables | Proteger la unidad de procesamiento, los actuadores y al operador. |
 | R12 | Facilitar la limpieza de superficies en contacto con las papas | Considerar las condiciones de higiene propias de la manipulación de alimentos. |
 
@@ -162,7 +162,7 @@ De manera resumida, las decisiones más relevantes pueden agruparse así:
 |---|---|---|
 | Alimentación | Tolva y mecanismos de dosificación | Control del ingreso individual y reducción de atascos. |
 | Desplazamiento y orientación | Faja, rodillos y mecanismos de giro | Estabilidad del tubérculo y cobertura visual. |
-| Captura de imágenes | Distintas posiciones de cámara e iluminación | Visibilidad de la superficie y facilidad de integración. |
+| Captura de imágenes | Distintas posiciones de cámara | Visibilidad de la superficie y facilidad de integración. |
 | Procesamiento | Unidad local de cómputo y alternativas de control | Capacidad de análisis y coordinación con actuadores. |
 | Detección | Sensores de presencia y señales de control | Identificación del momento oportuno para inspeccionar. |
 | Separación | Compuertas, canales y descarga controlada | Simplicidad mecánica y correspondencia con la clasificación. |
@@ -259,7 +259,7 @@ La geometría de los rodillos debe contemplar la separación entre ejes, el diá
 
 ### 10.3. Captura de imágenes y decisión de clasificación
 
-Se contempla una cámara colocada sobre la zona de inspección, acompañada de iluminación controlada. Durante el giro, el sistema capturará varias vistas del tubérculo, que serán analizadas por un modelo de visión artificial.
+Se contempla una cámara colocada sobre la zona de inspección. Durante el giro, el sistema capturará varias vistas del tubérculo, que serán analizadas por un modelo de visión artificial.
 
 El concepto considera la familia **YOLOv8**, con el objetivo de obtener una decisión entre las categorías operativas aceptada y rechazada. La forma concreta de entrenar el modelo dependerá de la organización del conjunto de imágenes y de los criterios de etiquetado. Por ello, la arquitectura no presupone una precisión específica ni que todos los defectos puedan observarse con luz visible.
 
@@ -286,15 +286,12 @@ Los elementos de control considerados son:
 | Motor DC 2 | Producir la basculación del conjunto de inspección. |
 | Servomotor 1 | Accionar la primera compuerta de dosificación. |
 | Servomotor 2 | Accionar la segunda compuerta de liberación. |
-| Botones START y STOP | Iniciar y detener la operación supervisada. |
-| Indicador luminoso | Comunicar el estado de funcionamiento. |
-| Iluminación LED | Proporcionar condiciones más estables para las capturas. |
 
 El planteamiento considera **cuatro actuadores principales: dos motores DC y dos servomotores**. El L298N y el PCA9685 funcionan como módulos de control externos, mientras que la Raspberry Pi actúa como unidad de coordinación. No se considera un ESP32 como controlador adicional en esta configuración.
 
 ### 10.6. Alimentación eléctrica
 
-Se ha considerado una línea de **12 V de corriente continua** para los elementos compatibles con esa tensión, junto con una alimentación regulada para la electrónica que requiera 5 V. Los motores, la iluminación y la unidad de procesamiento no tienen necesariamente las mismas exigencias de corriente ni la misma tolerancia a perturbaciones eléctricas.
+Se ha considerado una línea de **12 V de corriente continua** para los elementos compatibles con esa tensión, junto con una alimentación regulada para la electrónica que requiera 5 V. Los motores y la unidad de procesamiento no tienen necesariamente las mismas exigencias de corriente ni la misma tolerancia a perturbaciones eléctricas.
 
 Por esta razón, el diseño debe prever una distribución adecuada de energía, tierras comunes donde correspondan, protección de las señales de la Raspberry Pi y un suministro estable para los servomotores. La alimentación definitiva dependerá de las especificaciones verificadas de cada componente. La Raspberry Pi no debe conectarse directamente a una línea de 12 V.
 
@@ -306,7 +303,6 @@ La comunicación del sistema combina la captura de imágenes, señales de sensor
 flowchart TD
     A["Cámara de inspección"] --> P["Raspberry Pi 4B"]
     S["Sensor TCRT5000"] --> P
-    B["Botones START y STOP"] --> P
     P --> Y["Procesamiento de imágenes con YOLOv8"]
     Y --> P
     P --> D["Driver L298N"]
@@ -315,7 +311,6 @@ flowchart TD
     P --> C["Controlador PCA9685"]
     C --> V1["Servo: compuerta superior"]
     C --> V2["Servo: compuerta inferior de tolva"]
-    P --> L["Indicador de estado"]
 ```
 
 *Figura 8. Arquitectura conceptual de procesamiento, sensado y accionamiento. Elaboración del Equipo 10.*
@@ -324,11 +319,11 @@ El controlador deberá impedir que la tolva libere una nueva papa mientras los r
 
 ## 11. Secuencia operativa propuesta
 
-El funcionamiento previsto es continuo, pero con **inspección individual de cada papa**. El botón START inicia el ciclo automático y el botón STOP permite solicitar su detención.
+El funcionamiento previsto es continuo, pero con **inspección individual de cada papa**. El ciclo automático se inicia y se detiene mediante una orden del programa de control.
 
 | Etapa | Operación |
 |---|---|
-| 1. Inicio | El sistema recibe la orden de START y comprueba que el mecanismo esté en posición de recepción. |
+| 1. Inicio | El sistema recibe la orden de inicio y comprueba que el mecanismo esté en posición de recepción. |
 | 2. Dosificación | La primera compuerta admite una papa a la zona intermedia y vuelve a cerrarse. |
 | 3. Liberación | La segunda compuerta deja caer la papa sobre los rodillos y después se cierra. |
 | 4. Detección | El sensor confirma la presencia del tubérculo en la estación. |
@@ -350,7 +345,7 @@ La selección de piezas impresas y elementos comerciales debe responder a estas 
 
 ### 12.2. Condiciones ópticas y computacionales
 
-La calidad de las imágenes depende del enfoque, la iluminación, la distancia a la cámara y la velocidad de giro. Además, el modelo debe aprender a diferenciar defectos definidos de variaciones naturales de color o textura. No basta con utilizar una arquitectura de aprendizaje profundo: el conjunto de datos y los criterios de etiquetado influyen de manera decisiva en la clasificación.
+La calidad de las imágenes depende del enfoque, la luz del entorno, la distancia a la cámara y la velocidad de giro. Además, el modelo debe aprender a diferenciar defectos definidos de variaciones naturales de color o textura. No basta con utilizar una arquitectura de aprendizaje profundo: el conjunto de datos y los criterios de etiquetado influyen de manera decisiva en la clasificación.
 
 ### 12.3. Condiciones eléctricas y de control
 
@@ -363,7 +358,7 @@ La Raspberry Pi trabaja con señales GPIO de baja tensión. Por ello, las conexi
 | Ingreso de dos papas simultáneamente | Imágenes ambiguas o interferencia mecánica | Dosificación mediante dos compuertas consecutivas. |
 | Atasco en la tolva | Interrupción del proceso | Geometría adecuada al tamaño del producto. |
 | Deslizamiento en los rodillos | Cobertura visual insuficiente | Revisión de fricción, separación y velocidad. |
-| Sombras o reflejos | Errores de interpretación visual | Posición estable de cámara e iluminación. |
+| Sombras o reflejos | Errores de interpretación visual | Posición estable de la cámara y revisión de las condiciones de luz del entorno. |
 | Datos de entrenamiento poco representativos | Clasificación inconsistente ante papas distintas | Criterios de etiquetado y muestras variadas. |
 | Tiempo de procesamiento elevado | Retraso en la descarga | Coordinación de captura, inferencia y actuación. |
 | Basculación antes de finalizar el análisis | Descarga hacia una salida incorrecta | Secuencia de estados y confirmación de decisión. |
